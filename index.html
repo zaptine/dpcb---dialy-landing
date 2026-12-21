@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dialysis management system | Dream PC Build and IT Solutions Inc.</title>
+<meta name="description" content="The operating system for multi-branch dialysis networks in the Philippines: treatments, billing, PhilHealth claims, stock, HR and payroll for every clinic on one secure record.">
+<meta property="og:title" content="Dialysis management system | Dream PC Build and IT Solutions Inc.">
+<meta property="og:description" content="Every dialysis branch, one system.">
+<meta property="og:image" content="assets/video/poster.jpg">
+<meta name="theme-color" content="#F6F8FC">
+<link rel="icon" href="assets/brand/icon.png">
+<link rel="preload" href="assets/fonts/lexend-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{
+  --ink:#0A0B10; --ink-2:#1B1F2E; --ink-3:#39425F; --navy:#0B1030;
+  --primary:#3D7BFF; --primary-2:#2F6BFF; --aqua:#2DD4BF; --aqua-soft:#5EEAD4; --violet:#8B5CF6; --amber:#F59E0B;
+  --muted:#5B6B90; --muted-2:#8A96B3; --surface:#FFFFFF; --canvas:#F6F8FC; --line:#E5E7EB; --line-2:#DCE3F1;
+  --shadow:0 1px 2px rgba(16,24,64,.06),0 12px 32px -12px rgba(16,24,64,.18);
+  --shadow-lg:0 1px 1px rgba(16,24,64,.04),0 8px 16px -8px rgba(16,24,64,.10),0 40px 80px -24px rgba(20,32,90,.30);
+  --r-btn:12px;
+  --wrap:1240px; --gut:clamp(16px,3vw,32px);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--canvas);color:var(--ink);font:400 17px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;text-align:inherit}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:6px}
+section{position:relative;scroll-margin-top:84px}
+.wrap{max-width:calc(var(--wrap) + var(--gut)*2);margin:0 auto;padding:0 var(--gut)}
+
+/* type: Lexend headings that pair a light lead-in with a bold payoff; Inter body at a calm weight */
+h1,h2,h3{font-family:Lexend,Inter,sans-serif;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(42px,6.2vw,76px);font-weight:700;letter-spacing:-.045em;line-height:1.02}
+h2{font-size:clamp(31px,4.1vw,50px);font-weight:600;letter-spacing:-.035em;line-height:1.08}
+h3{font-size:clamp(18px,1.7vw,20px);font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.lt{font-weight:300;color:var(--ink-3)}
+p{text-wrap:pretty}
+.lead{font-size:clamp(17px,1.45vw,19.5px);font-weight:400;line-height:1.6;color:var(--muted);max-width:58ch}
+.lead strong{font-weight:600;color:var(--ink-2)}
+.num{font-variant-numeric:tabular-nums}
+.tag{display:inline-flex;align-items:center;gap:8px;font:500 14px/1 Inter;color:var(--primary-2);background:rgba(61,123,255,.08);border:1px solid rgba(61,123,255,.18);padding:8px 12px;border-radius:999px}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 4px rgba(45,212,191,.18)}
+
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px 0 22px;border-radius:var(--r-btn);font:600 16px/1 Inter;letter-spacing:-.01em;transition:background .25s,border-color .25s,box-shadow .25s,color .25s;touch-action:manipulation;user-select:none;-webkit-user-select:none;white-space:nowrap;will-change:transform}
+.btn-primary{color:#fff;background:linear-gradient(180deg,#5B91FF 0%,#3471FF 48%,#2559E8 100%);border:1px solid #1F4FD6;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(10,30,120,.18),0 1px 2px rgba(16,24,64,.25),0 12px 26px -12px rgba(47,107,255,.9);text-shadow:0 1px 0 rgba(10,30,120,.25)}
+.btn-primary::after{content:"";position:absolute;inset:-1px;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-130%);transition:transform .8s var(--ease);pointer-events:none}
+.btn .arr{flex:none;margin-left:-2px;transition:transform .35s var(--ease)}
+.btn .arr path:first-child{stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .35s var(--ease)}
+.btn .pi{width:26px;height:26px;margin-left:-6px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#EEF3FF,#DCE7FF);color:var(--primary-2);box-shadow:inset 0 0 0 1px rgba(61,123,255,.2);transition:transform .35s var(--ease)}
+.btn-ghost{background:linear-gradient(180deg,#FFFFFF,#F7F9FD);color:var(--ink);border:1px solid var(--line-2);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,24,64,.06),0 6px 16px -10px rgba(16,24,64,.18)}
+.btn-ghost > svg{color:var(--primary-2)}
+.btn-sm{min-height:44px;padding:0 14px 0 16px;font-size:15px}
+.no-motion .btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){
+  .btn-primary:hover{background:linear-gradient(180deg,#6A9BFF 0%,#3B77FF 48%,#2A5FF0 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(10,30,120,.18),0 1px 2px rgba(16,24,64,.25),0 18px 34px -14px rgba(47,107,255,1)}
+  .btn-primary:hover::after{transform:translateX(130%)}
+  .btn:hover .arr{transform:translateX(3px)}
+  .btn:hover .arr path:first-child{stroke-dashoffset:0}
+  .btn-ghost:hover{border-color:#B9C6E4;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,24,64,.06),0 10px 22px -12px rgba(16,24,64,.28)}
+  .btn-ghost:hover .pi{transform:scale(1.1)}
+  .nav a:hover{color:var(--ink)}
+  .faq summary:hover{color:var(--primary-2)}
+  .chapters button:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.28)}
+  .rrow:not(.rh):hover{background:#FAFBFE}
+  .mb-step:hover{opacity:.85}
+}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+.hdr.scrolled{background:rgba(246,248,252,.82);backdrop-filter:saturate(1.5) blur(16px);-webkit-backdrop-filter:saturate(1.5) blur(16px);box-shadow:0 1px 0 var(--line)}
+.hdr .wrap{display:flex;align-items:center;height:76px;gap:28px}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--primary-2),var(--violet),var(--aqua));transform:scaleX(0);transform-origin:0 50%}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{width:30px;height:auto}
+.brand b{font:700 16px/1.1 Lexend;letter-spacing:-.02em;color:var(--ink);display:block}
+.brand span{font:400 12.5px/1.25 Inter;color:var(--muted);display:block}
+.nav{position:relative;display:flex;gap:28px;margin-left:auto}
+.nav a{font:500 15px/1 Inter;color:var(--muted);transition:color .2s;padding:14px 0}
+.nav a.on{color:var(--ink)}
+.nav .pill{position:absolute;left:0;bottom:4px;height:2px;width:0;border-radius:2px;background:var(--primary-2);opacity:0}
+.hdr .cta{display:flex;gap:10px}
+.menu-btn{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line-2);background:#fff;align-items:center;justify-content:center}
+.sheet{position:fixed;inset:76px 12px auto 12px;z-index:49;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);padding:12px;display:none;flex-direction:column}
+.sheet a{padding:14px 12px;font:500 17px/1 Inter;border-radius:10px}
+.sheet .btn{margin-top:8px}
+.sheet.open{display:flex}
+@media (max-width:1020px){.nav,.hdr .cta{display:none}.menu-btn{display:flex}}
+
+/* device mockups: a macOS-style browser window and a modern phone */
+.bwin{position:relative;background:#fff;border-radius:14px;overflow:hidden;border:1px solid rgba(15,23,42,.09);box-shadow:var(--shadow-lg)}
+.chrome{height:42px;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:0 14px;background:linear-gradient(180deg,#FCFCFE,#F1F3F8);border-bottom:1px solid #E4E7EF}
+.lights{display:flex;gap:7px}
+.lights i{width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.14)}
+.lights i:nth-child(1){background:#FF5F57}.lights i:nth-child(2){background:#FEBC2E}.lights i:nth-child(3){background:#28C840}
+.navs{display:flex;gap:10px;color:#A3ABC0}
+.addr{justify-self:center;width:min(100%,420px);height:27px;border-radius:8px;background:#fff;border:1px solid #E2E6EF;box-shadow:0 1px 1px rgba(16,24,64,.03);display:flex;align-items:center;justify-content:center;gap:6px;font:400 12.5px/1 Inter;color:var(--muted-2);white-space:nowrap;overflow:hidden;padding:0 10px}
+.addr b{font-weight:500;color:var(--ink-3)}
+.addr svg{color:#0FA595;flex:none}
+.tools{display:flex;gap:12px;color:#A3ABC0}
+.bwin.dark{background:#05071a;border-color:rgba(255,255,255,.08)}
+.bwin.dark .chrome{background:linear-gradient(180deg,#151B45,#10153A);border-bottom-color:rgba(255,255,255,.06)}
+.bwin.dark .addr{background:#0B1030;border-color:rgba(255,255,255,.08);color:#7F8BBE;box-shadow:none}
+.bwin.dark .addr b{color:#C3CBEB}
+.bwin.dark .navs,.bwin.dark .tools{color:#4B5585}
+@media (max-width:560px){.chrome{height:34px;gap:10px;padding:0 10px;grid-template-columns:auto minmax(0,1fr)}.navs,.tools{display:none}.lights i{width:8px;height:8px}.lights{gap:5px}.addr{height:22px;font-size:10.5px}}
+
+.phone{position:absolute;container-type:inline-size;aspect-ratio:390/844;filter:drop-shadow(0 30px 40px rgba(10,14,40,.35)) drop-shadow(0 8px 12px rgba(10,14,40,.18))}
+.phone .frame{position:absolute;inset:0;border-radius:15.5cqw;padding:1.3cqw;background:linear-gradient(140deg,#C9CED8 0%,#6E7482 18%,#2B2F38 45%,#1A1D24 62%,#5E6472 86%,#B5BBC7 100%)}
+.phone .bezel{height:100%;border-radius:14.3cqw;background:#050608;padding:3.1cqw}
+.phone .scr{position:relative;height:100%;border-radius:11.4cqw;overflow:hidden;background:#fff;isolation:isolate}
+.phone .scr img{position:absolute;left:0;top:11.5cqw;width:100%;height:auto}
+.phone .scr::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 32%);pointer-events:none;z-index:3}
+.phone .island{position:absolute;top:2.9cqw;left:50%;width:29cqw;height:8.4cqw;transform:translateX(-50%);background:#000;border-radius:6cqw;z-index:4}
+.phone .sbar{position:absolute;inset:0 0 auto 0;height:14cqw;padding:0 7.5cqw 0 10.5cqw;display:flex;justify-content:space-between;align-items:center;font:600 4.3cqw/1 Inter;letter-spacing:-.01em;color:#0A0B10;z-index:2;background:#fff}
+.phone .sbar .si{display:flex;gap:1.4cqw;align-items:center}
+.phone .sbar svg{height:3.6cqw;width:auto}
+.phone .home{position:absolute;bottom:2.2cqw;left:50%;transform:translateX(-50%);width:34cqw;height:1.4cqw;border-radius:2cqw;background:#0A0B10;z-index:2}
+.phone .sb-btn{position:absolute;width:1.4cqw;border-radius:1cqw;background:linear-gradient(90deg,#3a3f4a,#9aa1ae)}
+.phone .sb-btn.p{right:-.9cqw;top:27%;height:13%}
+.phone .sb-btn.a{left:-.9cqw;top:19%;height:5.5%}
+.phone .sb-btn.v1{left:-.9cqw;top:28%;height:10%}
+.phone .sb-btn.v2{left:-.9cqw;top:40%;height:10%}
+
+/* hero */
+.hero{position:relative;padding:128px 0 72px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 520px at 78% 30%,rgba(61,123,255,.12),transparent 62%),radial-gradient(700px 480px at 92% 80%,rgba(139,92,246,.09),transparent 60%),radial-gradient(600px 400px at 6% 8%,rgba(45,212,191,.09),transparent 60%);pointer-events:none}
+#globe{position:absolute;right:-12vw;top:30px;width:min(980px,82vw);aspect-ratio:1;z-index:0;pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.07em}
+.hero h1 .l > span{display:inline-block}
+.hero h1 .lt{color:var(--ink)}
+.hero h1 .soft{font-weight:700;color:transparent;background:linear-gradient(92deg,var(--primary-2) 10%,var(--violet) 62%,#14B8A6 105%);-webkit-background-clip:text;background-clip:text}
+.hero .lead{margin:26px 0 36px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;color:var(--muted);font:500 14.5px/1.3 Inter}
+.hero .meta span{display:inline-flex;align-items:center;gap:8px}
+.hero .meta svg{color:#0FA595}
+.stage{position:relative;aspect-ratio:16/10.6;perspective:1800px}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d}
+.tilt .bwin{position:absolute;inset:0 0 auto 0}
+.bwin .shot{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top left}
+.hero .phone{width:clamp(110px,22%,190px);left:-7%;bottom:-9%;transform:translateZ(60px)}
+.float{position:absolute;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(220,227,241,.9);border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;display:flex;gap:12px;align-items:center;font:600 13.5px/1.25 Inter;color:var(--ink)}
+.float small{display:block;color:var(--muted);font-weight:400;font-size:12.5px;margin-top:2px}
+.float .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+.chip{right:-3%;top:-8%;transform:translateZ(40px)}
+.chip .live{width:8px;height:8px;border-radius:50%;background:#16B364;box-shadow:0 0 0 0 rgba(22,179,100,.5);animation:live 2s infinite;margin-left:4px;flex:none}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(22,179,100,.5)}70%{box-shadow:0 0 0 8px rgba(22,179,100,0)}100%{box-shadow:0 0 0 0 rgba(22,179,100,0)}}
+.toast{right:4%;bottom:-4%;min-width:250px;transform:translateZ(80px)}
+.toast time{margin-left:auto;padding-left:10px;font:500 12px/1 Inter;color:var(--muted-2);align-self:flex-start;font-variant-numeric:tabular-nums}
+@media (max-width:1020px){.hero{padding-top:108px}.hero-grid{grid-template-columns:1fr;gap:64px}#globe{right:-40vw;top:300px;width:120vw;opacity:.55}.stage{margin:0 3% 0 8%}}
+@media (max-width:560px){.chip{right:-4%;top:-16%}.toast{min-width:0;right:-4%;bottom:-16%;padding:9px 11px;font-size:12px}.toast .ic{width:28px;height:28px}.toast small{font-size:11px}.hero .actions .btn{flex:1}.hero{padding-bottom:96px}}
+
+/* network band: the multi-branch network at a glance (sample data) */
+.net{position:relative;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.net-in{display:flex;align-items:center;gap:24px;height:76px}
+.net-k{flex:none;display:flex;align-items:center;gap:10px;font:500 13.5px/1.25 Inter;color:var(--muted);padding-right:24px;border-right:1px solid var(--line)}
+.net-k b{display:block;font:600 15px/1.2 Lexend;letter-spacing:-.015em;color:var(--ink)}
+.net-k .live{width:8px;height:8px;border-radius:50%;background:#16B364;animation:live 2s infinite;flex:none}
+.net-track{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.net-row{display:flex;width:max-content;animation:marq 48s linear infinite}
+.net:hover .net-row{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.nb{display:flex;align-items:center;gap:14px;padding:0 30px;border-right:1px solid var(--line);font-size:14px;color:var(--muted);white-space:nowrap}
+.nb b{font:600 15px/1 Lexend;letter-spacing:-.015em;color:var(--ink)}
+.nb .num{font-weight:600;color:var(--ink-2)}
+.nb .cap{width:64px;height:6px;border-radius:3px;background:#EDF1F8;overflow:hidden}
+.nb .cap i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--primary),var(--aqua))}
+@media (max-width:760px){.net-in{height:auto;flex-direction:column;align-items:stretch;gap:0;padding-top:14px;padding-bottom:14px}.net-k{border-right:0;padding:0 0 12px}.net-track{height:40px;display:flex;align-items:center}}
+@media (prefers-reduced-motion:reduce){.net-row{animation:none}.net-track{overflow-x:auto}}
+
+.sec{padding:clamp(64px,7.5vw,104px) 0}
+.sec-head{max-width:740px;margin-bottom:40px}
+.sec-head .lead{margin-top:18px}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+.center .lead{margin-left:auto;margin-right:auto}
+
+/* video band */
+.vband{background:radial-gradient(1000px 500px at 50% 0%,#1d2a7a 0%,transparent 70%),linear-gradient(180deg,var(--navy) 0%,#080B22 100%);color:#fff;overflow:hidden}
+.vband::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);pointer-events:none}
+.vband h2,.sec-dark h2,.cta-card h2{color:#fff}
+.vband .lt,.sec-dark .lt,.cta-card .lt{color:#C3CCEE}
+.vband .lead{color:#B9C3E6}
+.vframe{position:relative;z-index:1;max-width:1160px;margin:0 auto;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 60px 120px -40px rgba(61,123,255,.55)}
+.vbox{position:relative;aspect-ratio:16/9;background:#05071a}
+.vbox video{width:100%;height:100%;object-fit:cover}
+.vbox .poster{position:absolute;inset:0;background:center/cover no-repeat;display:grid;place-items:center;transition:opacity .4s}
+.vbox .poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,7,26,.55))}
+.play{position:relative;z-index:2;width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 20px 50px -10px rgba(5,7,26,.6)}
+.play::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(61,123,255,.45);animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.vbox .plabel{position:absolute;z-index:2;left:24px;bottom:20px;color:#fff;font:400 15px/1.3 Inter;display:flex;gap:10px;align-items:center}
+.vbox .plabel b{font:600 15px/1 Lexend}
+.vbox.playing .poster{opacity:0;pointer-events:none}
+.chapters{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.chapters button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#D6DDF5;font:500 14px/1 Inter;display:inline-flex;align-items:center;gap:8px;transition:background .25s,border-color .25s,color .25s}
+.chapters button span{color:var(--aqua-soft);font-variant-numeric:tabular-nums;font-weight:400}
+.chapters button.on{background:rgba(61,123,255,.24);border-color:rgba(120,160,255,.6);color:#fff}
+
+/* platform modules: borders light up around the pointer */
+.plat-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:end;margin-bottom:40px}
+.mods{--gx:-999px;--gy:-999px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:20px;overflow:hidden;gap:1px;padding:1px;background:radial-gradient(420px circle at var(--gx) var(--gy),rgba(61,123,255,.65),var(--line) 70%)}
+.mod{--x:-999px;--y:-999px;position:relative;background:#fff;padding:28px 24px 30px;min-height:200px}
+.mod:nth-child(1){border-top-left-radius:19px}.mod:nth-child(3){border-top-right-radius:19px}.mod:nth-child(6){border-bottom-left-radius:19px}.mod:last-child{border-bottom-right-radius:19px}
+.mod-floor{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+.mod-rep{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center}
+.mf-head{display:flex;gap:16px;align-items:flex-start}
+.mf-head h3{margin-top:2px!important}
+.floor{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px;flex:1;align-content:end}
+.st{position:relative;border-radius:12px;padding:11px 12px 12px;border:1px solid var(--line);background:#FAFBFE;transition:background .5s,border-color .5s;min-height:74px}
+.st b{display:flex;justify-content:space-between;font:600 13px/1 Lexend;letter-spacing:-.01em;color:var(--ink)}
+.st b em{font:500 11px/1 Inter;font-style:normal;color:var(--muted-2)}
+.st span{display:block;margin-top:9px;font:500 12px/1.2 Inter;color:var(--muted)}
+.st .pg{position:absolute;left:12px;right:12px;bottom:10px;height:3px;border-radius:2px;background:rgba(61,123,255,.14);overflow:hidden;opacity:0;transition:opacity .4s}
+.st .pg i{display:block;height:100%;width:0;background:var(--primary-2);border-radius:2px;transition:width .9s linear}
+.st[data-s="on"]{background:rgba(61,123,255,.07);border-color:rgba(61,123,255,.3)}.st[data-s="on"] span{color:var(--primary-2)}.st[data-s="on"] .pg{opacity:1}
+.st[data-s="prep"]{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.35)}.st[data-s="prep"] span{color:#B45309}
+.st[data-s="clean"]{background:rgba(139,92,246,.07);border-color:rgba(139,92,246,.3)}.st[data-s="clean"] span{color:#6D28D9}
+.st[data-s="free"]{background:#fff;border-style:dashed}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font:500 12.5px/1 Inter;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:9px;height:9px;border-radius:3px}
+.rbars{display:grid;gap:9px}
+.rbars-k{font:500 12px/1 Inter;color:var(--muted-2);margin-bottom:4px}
+.rbars div{display:grid;grid-template-columns:86px 1fr 56px;gap:10px;align-items:center;font:500 12.5px/1 Inter;color:var(--muted)}
+.rbars .bar{height:8px;border-radius:4px;background:#EDF1F8;overflow:hidden}
+.rbars .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--primary-2),var(--violet));transform-origin:0 50%}
+.rbars .num{text-align:right;color:var(--ink-2);font-weight:600}
+.mod::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--x) var(--y),rgba(61,123,255,.07),transparent 70%);pointer-events:none}
+.mod .mi{width:44px;height:44px;border-radius:12px;background:rgba(61,123,255,.08);color:var(--primary-2);display:grid;place-items:center}
+.mod h3{margin-top:20px}
+.mod p{color:var(--muted);font-size:15px;line-height:1.55;margin-top:6px}
+@media (max-width:1020px){.plat-head{grid-template-columns:1fr;gap:16px}.mods{grid-template-columns:1fr 1fr}.mod{border-radius:0!important}.mod-floor{grid-row:auto}}
+@media (max-width:560px){.mods{grid-template-columns:1fr}.mod{min-height:0}.mod-floor,.mod-rep{grid-column:auto}.mod-rep{grid-template-columns:1fr}.floor{grid-template-columns:repeat(3,minmax(0,1fr))}.st{min-height:66px}}
+
+/* multi-branch */
+.mb{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mb-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px;align-items:start}
+.mb-copy{position:sticky;top:120px}
+.mb-steps{margin-top:34px;display:grid;gap:4px}
+.mb-step{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:16px 14px;border-radius:14px;transition:background .3s,opacity .3s;opacity:.5;width:100%}
+.mb-step.on{background:var(--canvas);opacity:1}
+.mb-step .n{width:36px;height:36px;border-radius:10px;background:rgba(61,123,255,.1);color:var(--primary-2);display:grid;place-items:center;font:600 15px/1 Lexend;transition:background .3s,color .3s}
+.mb-step.on .n{background:var(--primary-2);color:#fff}
+.mb-step .t{display:block;font:600 17px/1.3 Lexend;letter-spacing:-.015em;color:var(--ink)}
+.mb-step .d{display:block;font-size:15px;color:var(--muted);margin-top:4px;line-height:1.5}
+.mb-visual{position:relative;height:170vh}
+.mb-pin{position:sticky;top:110px;height:calc(100vh - 150px);min-height:520px;max-height:700px}
+.mb-pin .bwin{height:100%;display:flex;flex-direction:column}
+.mb-view{position:relative;flex:1;overflow:hidden;background:#e9eef7}
+.mb-card{position:absolute;inset:0}
+.mb-card img{width:100%;height:100%;object-fit:cover}
+.mb-card.c2,.mb-card.c3{opacity:0}
+.mb-card.c3 img{object-position:top left}
+.mb-label{position:absolute;left:18px;bottom:18px;background:rgba(10,14,40,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:12px;padding:10px 14px;font:400 13px/1.3 Inter;border:1px solid rgba(255,255,255,.12)}
+.mb-label b{display:block;font:600 16px/1.3 Lexend;letter-spacing:-.01em}
+.mb-label em{font-style:normal;color:var(--aqua-soft);font-size:12.5px}
+@media (max-width:1020px){.mb-grid{grid-template-columns:1fr;gap:28px}.mb-copy{position:static}.mb-visual{height:auto}.mb-pin{position:relative;top:0;height:auto;min-height:0;max-height:none}.mb-view{flex:none;aspect-ratio:16/10}.mb-step{opacity:.6}}
+
+/* split features */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+.split.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.split.rev .copy{order:2}
+.points{list-style:none;margin-top:28px;display:grid;gap:16px}
+.points li{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:16.5px;line-height:1.55;color:var(--ink-3)}
+.points .ck{width:28px;height:28px;border-radius:8px;background:rgba(45,212,191,.14);color:#0F9F8C;display:grid;place-items:center}
+.points b{font-weight:600;color:var(--ink)}
+.payer{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.payer button{font:500 14px/1 Inter;min-height:40px;padding:0 13px;border-radius:999px;background:#fff;border:1px solid var(--line);display:inline-flex;gap:8px;align-items:center;transition:border-color .2s,background .2s,opacity .25s}
+.payer button[aria-pressed="true"]{border-color:var(--ink-3);background:var(--canvas)}
+.payer i,.inv-l i{width:8px;height:8px;border-radius:50%;flex:none}
+.bill-vis{position:relative;padding-bottom:40px}
+.invoice{position:absolute;left:-9%;bottom:-6%;width:310px;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);padding:18px}
+.inv-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.inv-h small{display:block;font:500 12px/1.2 Inter;color:var(--muted)}
+.inv-h b{font:600 15px/1.3 Lexend;letter-spacing:-.01em}
+.inv-h .tot{font:600 20px/1 Lexend;letter-spacing:-.02em}
+.inv-bar{display:flex;gap:3px;height:10px;margin:16px 0 12px}
+.inv-bar i{border-radius:3px;transition:opacity .25s,transform .35s var(--ease);transform-origin:50% 100%}
+.inv-l{list-style:none;display:grid;gap:2px}
+.inv-l button{width:100%;display:flex;align-items:center;gap:10px;min-height:36px;padding:0 8px;border-radius:8px;font:400 14px/1 Inter;color:var(--ink-3);transition:background .2s,opacity .25s}
+.inv-l button span{margin-left:auto;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.inv-l button[aria-pressed="true"]{background:var(--canvas)}
+.dim{opacity:.32}
+.hr-wrap{background:linear-gradient(180deg,#fff 0%,var(--canvas) 100%);border-top:1px solid var(--line)}
+.hr-vis{display:flex;flex-direction:column;align-items:flex-end;gap:30px}
+.hr-stack{position:relative;width:100%;padding:0 0 10% 0}
+.hr-stack .phone{right:-3%;bottom:-4%;width:clamp(100px,21%,172px)}
+.hr-stack .phone .scr img{transition:none}
+.seg{position:relative;display:inline-flex;padding:4px;background:#fff;border:1px solid var(--line-2);border-radius:12px;box-shadow:var(--shadow)}
+.seg button{position:relative;z-index:1;min-height:40px;padding:0 16px;border-radius:9px;font:500 14px/1 Inter;color:var(--muted);transition:color .25s}
+.seg button[aria-selected="true"]{color:#fff}
+.seg .seg-pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:9px;background:var(--ink-2)}
+.hr-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.hr-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.hr-item b{display:block;font:600 15.5px/1.3 Lexend;letter-spacing:-.015em}
+.hr-item span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.45}
+@media (max-width:1020px){.split,.split.rev{grid-template-columns:1fr;gap:48px}.split.rev .copy{order:0}.invoice{left:auto;right:4%;bottom:-8%}}
+@media (max-width:560px){.hr-list{grid-template-columns:1fr}.invoice{position:relative;left:auto;right:auto;bottom:auto;width:auto;margin:-36px 12px 0}.bill-vis{padding-bottom:0}.hr-vis{align-items:center}}
+
+/* roles table */
+.rtable{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.rrow{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,2.4fr);gap:20px;align-items:center;padding:18px 26px;border-top:1px solid var(--line);font-size:16px;color:var(--ink-3);transition:background .2s}
+.rrow.rh{border-top:0;background:var(--canvas);font:500 13.5px/1 Inter;color:var(--muted);padding:14px 26px}
+.rrow > span:first-child{display:flex;align-items:center;gap:12px;font:600 16.5px/1.3 Lexend;letter-spacing:-.01em;color:var(--ink)}
+.rrow .av{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;font:600 13px/1 Lexend;font-style:normal;flex:none}
+.rrow .sc{font:500 13.5px/1 Inter;color:var(--primary-2);background:rgba(61,123,255,.08);border-radius:999px;padding:8px 12px;display:inline-block}
+@media (max-width:760px){.rrow{grid-template-columns:1fr;gap:8px}.rrow.rh{display:none}}
+
+/* security: a light follows the pointer across the grid */
+.sec-dark{background:var(--ink);color:#fff;overflow:hidden}
+.sec-dark .lead{color:#AAB3CC}
+.sgrid{--gx:-999px;--gy:-999px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;padding:1px;border-radius:20px;overflow:hidden;background:radial-gradient(440px circle at var(--gx) var(--gy),rgba(94,234,212,.7),rgba(255,255,255,.09) 70%)}
+.scell{--x:-999px;--y:-999px;position:relative;background:#0E1018;padding:30px 26px;min-height:220px}
+.scell::before{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--x) var(--y),rgba(61,123,255,.14),transparent 70%);pointer-events:none}
+.scell:first-child{border-radius:19px 0 0 19px}.scell:last-child{border-radius:0 19px 19px 0}
+.scell svg{color:var(--aqua-soft)}
+.scell h3{color:#fff;margin-top:22px}
+.scell p{color:#AAB3CC;font-size:15px;margin-top:8px;line-height:1.55}
+@media (max-width:1020px){.sgrid{grid-template-columns:1fr 1fr}.scell{border-radius:0!important}}
+@media (max-width:560px){.sgrid{grid-template-columns:1fr}.scell{min-height:0}}
+
+/* rollout: steps light up as you scroll */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.steps li{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px;transition:border-color .4s,box-shadow .4s}
+.steps li.on{border-color:rgba(61,123,255,.35);box-shadow:var(--shadow)}
+.steps .sn{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line-2);color:var(--muted);display:grid;place-items:center;font:600 15px/1 Lexend;transition:background .4s,border-color .4s,color .4s}
+.steps li.on .sn{background:var(--primary-2);border-color:var(--primary-2);color:#fff}
+.steps h3{margin-top:18px}
+.steps p{color:var(--muted);font-size:15px;line-height:1.55;margin-top:6px}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:44px;right:-19px;width:20px;height:1.5px;background:var(--primary);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
+.steps li.on:not(:last-child)::after{transform:scaleX(1)}
+.steps li:not(:last-child)::before{content:"";position:absolute;top:44px;right:-19px;width:20px;height:1.5px;background:var(--line-2)}
+@media (max-width:1020px){.steps{grid-template-columns:1fr 1fr}.steps li::after,.steps li::before{display:none}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:860px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 24px;transition:box-shadow .25s}
+.faq details[open]{box-shadow:var(--shadow)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font:500 18px/1.35 Lexend;letter-spacing:-.015em;transition:color .2s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{flex:none;width:32px;height:32px;border-radius:10px;background:var(--canvas);display:grid;place-items:center;transition:transform .35s var(--ease),background .2s}
+.faq details[open] summary .pm{transform:rotate(45deg);background:rgba(61,123,255,.12);color:var(--primary-2)}
+.faq .a{overflow:hidden}
+.faq .a p{padding:0 0 22px;color:var(--muted);font-size:16.5px;max-width:65ch}
+
+/* cta */
+.cta-sec{padding:0 0 clamp(64px,7.5vw,104px)}
+.cta-card{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(135deg,#0E1440 0%,#1A2470 55%,#2A1F6E 100%);color:#fff;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px}
+.cta-card::before{content:"";position:absolute;width:620px;height:620px;right:-180px;top:-260px;background:radial-gradient(circle,rgba(45,212,191,.26),transparent 65%);pointer-events:none}
+.cta-card .lead{color:#C5CDEB;margin-top:18px}
+.cta-card .sub{margin-top:30px}
+.cta-card .btn-ghost{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.cta-card .btn-ghost .pi{background:rgba(94,234,212,.16);color:var(--aqua-soft);box-shadow:none}
+form{position:relative;background:#fff;color:var(--ink);border-radius:20px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font:500 14px/1.2 Inter;color:var(--ink-2)}
+input,select{height:48px;border-radius:12px;border:1px solid var(--line-2);padding:0 14px;font:400 16px/1 Inter;color:var(--ink);background:#fff;transition:border-color .2s,box-shadow .2s;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(61,123,255,.15)}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#E5484D;box-shadow:0 0 0 4px rgba(229,72,77,.12)}
+.ferr{font-size:13px;color:#C9353A;min-height:16px;font-weight:500}
+form .btn{width:100%}
+form .fine{font-size:13px;color:var(--muted);line-height:1.45}
+.ok{position:absolute;inset:0;border-radius:20px;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;gap:12px}
+.ok.show{display:flex}
+.ok .ring{width:64px;height:64px;border-radius:50%;background:rgba(45,212,191,.15);color:#0F9F8C;display:grid;place-items:center}
+@media (max-width:1020px){.cta-card{grid-template-columns:1fr}}
+@media (max-width:560px){form{grid-template-columns:1fr;padding:20px}}
+
+.ft{position:relative;overflow:hidden;background:#080B22;color:#AAB3CC;padding:64px 0 calc(28px + env(safe-area-inset-bottom))}
+.ft::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(94,234,212,.5),rgba(61,123,255,.6),rgba(139,92,246,.5),transparent)}
+.ft::after{content:"";position:absolute;width:760px;height:420px;left:50%;top:-260px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(61,123,255,.18),transparent);pointer-events:none}
+.ft .wrap{position:relative;z-index:1}
+.ft-top{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ft .brand img{filter:invert(1) brightness(1.6)}
+.ft .brand b{color:#fff}.ft .brand span{color:#8E9AC8}
+.ft-brand p{margin:18px 0 24px;font-size:15px;line-height:1.6;max-width:34ch}
+.ft-col{display:flex;flex-direction:column;gap:2px}
+.ft-col b{font:600 14px/1 Lexend;letter-spacing:-.01em;color:#fff;margin-bottom:12px}
+.ft-col a{font:400 15px/1.3 Inter;color:#AAB3CC;padding:7px 0;transition:color .2s;width:fit-content}
+.ft-bot{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:24px;font-size:13.5px;color:#7F8BBE}
+.ft-bot .grp{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.ft-bot .dp{display:inline-flex;align-items:center;gap:8px}
+.ft-bot .dp svg{color:var(--aqua-soft)}
+.totop{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);color:#D6DDF5;font:500 14px/1 Inter;transition:background .2s,border-color .2s}
+@media (hover:hover) and (pointer:fine){.ft-col a:hover{color:#fff}.totop:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28)}}
+@media (max-width:1020px){.ft-top{grid-template-columns:1fr 1fr 1fr}.ft-brand{grid-column:1/-1}}
+@media (max-width:560px){.ft{padding-top:52px}.ft-top{grid-template-columns:1fr 1fr;gap:32px 20px}.ft-bot{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play::before,.chip .live{animation:none}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a href="#top" class="btn btn-primary" style="position:absolute;left:-9999px" onfocus="this.style.left='12px';this.style.top='12px';this.style.zIndex=99" onblur="this.style.left='-9999px'">Skip to content</a>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Dream PC Build and IT Solutions Inc., home">
+      <img src="assets/brand/mark.png" alt="" width="30" height="42">
+      <div><b>Dream PC Build</b><span>and IT Solutions Inc.</span></div>
+    </a>
+    <nav class="nav" aria-label="Main" id="nav">
+      <a href="#platform">Platform</a>
+      <a href="#branches">Multi-branch</a>
+      <a href="#hr">HR and payroll</a>
+      <a href="#security">Security</a>
+      <a href="#faq">FAQ</a>
+      <span class="pill" aria-hidden="true"></span>
+    </nav>
+    <div class="cta">
+      <a class="btn btn-ghost btn-sm" href="#tour">Watch the tour</a>
+      <a class="btn btn-primary btn-sm mag" href="#demo">Book a demo<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 6l6 6-6 6"/></svg></a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+<div class="sheet" id="sheet">
+  <a href="#platform">Platform</a><a href="#branches">Multi-branch</a><a href="#hr">HR and payroll</a><a href="#security">Security</a><a href="#faq">FAQ</a>
+  <a class="btn btn-ghost" href="#tour">Watch the tour</a>
+  <a class="btn btn-primary" href="#demo">Book a demo<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 6l6 6-6 6"/></svg></a>
+</div>
+
+<!-- shared mockup icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fwd" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-sig" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 16 12"><path d="M8 11.5l2.3-2.8a3.6 3.6 0 0 0-4.6 0z"/><path d="M8 4.6a7 7 0 0 1 4.7 1.8l1.4-1.7A9.3 9.3 0 0 0 8 2.3 9.3 9.3 0 0 0 1.9 4.7l1.4 1.7A7 7 0 0 1 8 4.6z"/></symbol>
+  <symbol id="i-bat" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4a2 2 0 0 0 0-4z" opacity=".45"/></symbol>
+</svg>
+
+<main id="top">
+<section class="hero">
+  <canvas id="globe" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag" data-h><i></i>Dialysis management system</span>
+      <h1 style="margin-top:22px">
+        <span class="l"><span class="lt">Every dialysis</span></span>
+        <span class="l"><span class="lt">branch,</span></span>
+        <span class="l"><span class="soft">one system.</span></span>
+      </h1>
+      <p class="lead" data-h>The operating system for multi-branch dialysis networks. <strong>Treatments, billing, PhilHealth claims, stock, HR and payroll</strong> for every clinic, on one secure record.</p>
+      <div class="actions" data-h>
+        <a class="btn btn-primary mag" href="#demo">Book a demo<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#tour"><span class="pi"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>Watch the 5-minute tour</a>
+      </div>
+      <div class="meta" data-h>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Built for multi-branch</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>PhilHealth ready</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Every change on record</span>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="tilt" id="tilt">
+        <div class="bwin" id="heroBrowser">
+          <div class="chrome" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="navs"><svg width="15" height="15"><use href="#i-back"/></svg><svg width="15" height="15"><use href="#i-fwd"/></svg></span><span class="addr"><svg width="11" height="11"><use href="#i-lock"/></svg><b>app.dreampcbuild.com</b>/dashboard</span><span class="tools"><svg width="15" height="15"><use href="#i-share"/></svg><svg width="15" height="15"><use href="#i-plus"/></svg></span></div>
+          <img class="shot" src="assets/screens/dashboard.webp" alt="Owner dashboard with patients today, sessions completed, revenue by branch and PhilHealth claims across all branches" width="1600" height="900" fetchpriority="high">
+        </div>
+        <div class="phone" id="heroPhone">
+          <i class="sb-btn p"></i><i class="sb-btn a"></i><i class="sb-btn v1"></i><i class="sb-btn v2"></i>
+          <div class="frame"><div class="bezel"><div class="scr">
+            <div class="sbar"><span>5:52</span><span class="si"><svg viewBox="0 0 18 12" fill="currentColor"><use href="#i-sig"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><use href="#i-wifi"/></svg><svg viewBox="0 0 27 12" fill="currentColor"><use href="#i-bat"/></svg></span></div>
+            <div class="island"></div>
+            <img src="assets/screens/mobile-in.webp" alt="Mobile attendance with time in recorded at 5:52 AM at the center" width="585" height="1266">
+            <span class="home"></span>
+          </div></div></div>
+        </div>
+        <div class="float chip" id="chip1"><div class="ic" style="background:rgba(45,212,191,.14);color:#0F9F8C"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div>Every branch, live<small>Quezon City to Davao</small></div><i class="live" aria-hidden="true"></i></div>
+        <div class="float toast" id="toast" aria-hidden="true"><div class="ic" id="toastIc"></div><div><span id="toastT">Session completed</span><small id="toastS">Cebu, station 4</small></div><time id="toastTm">9:41</time></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="net" aria-label="Sample network today">
+  <div class="wrap net-in">
+    <div class="net-k"><i class="live" aria-hidden="true"></i><div><b>Network today</b>Sample data, 5 branches</div></div>
+    <div class="net-track"><div class="net-row"><span class="nb"><b>Quezon City</b><span><span class="num">42</span> patients today</span><span class="cap"><i style="width:88%"></i></span><span><span class="num">14 of 16</span> stations in use</span></span><span class="nb"><b>Makati</b><span><span class="num">28</span> patients today</span><span class="cap"><i style="width:83%"></i></span><span><span class="num">10 of 12</span> stations in use</span></span><span class="nb"><b>Pasig</b><span><span class="num">24</span> patients today</span><span class="cap"><i style="width:75%"></i></span><span><span class="num">9 of 12</span> stations in use</span></span><span class="nb"><b>Cebu</b><span><span class="num">31</span> patients today</span><span class="cap"><i style="width:79%"></i></span><span><span class="num">11 of 14</span> stations in use</span></span><span class="nb"><b>Davao</b><span><span class="num">26</span> patients today</span><span class="cap"><i style="width:75%"></i></span><span><span class="num">9 of 12</span> stations in use</span></span><span aria-hidden="true" style="display:contents"><span class="nb"><b>Quezon City</b><span><span class="num">42</span> patients today</span><span class="cap"><i style="width:88%"></i></span><span><span class="num">14 of 16</span> stations in use</span></span><span class="nb"><b>Makati</b><span><span class="num">28</span> patients today</span><span class="cap"><i style="width:83%"></i></span><span><span class="num">10 of 12</span> stations in use</span></span><span class="nb"><b>Pasig</b><span><span class="num">24</span> patients today</span><span class="cap"><i style="width:75%"></i></span><span><span class="num">9 of 12</span> stations in use</span></span><span class="nb"><b>Cebu</b><span><span class="num">31</span> patients today</span><span class="cap"><i style="width:79%"></i></span><span><span class="num">11 of 14</span> stations in use</span></span><span class="nb"><b>Davao</b><span><span class="num">26</span> patients today</span><span class="cap"><i style="width:75%"></i></span><span><span class="num">9 of 12</span> stations in use</span></span></span></div></div>
+  </div>
+</div>
+
+<section class="sec vband" id="tour" aria-labelledby="tourH">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <h2 id="tourH"><span class="lt">See the whole system</span> in under five minutes.</h2>
+      <p class="lead">Follow the owner, the head nurse, HR and billing through a normal day, from the morning time in to the last PhilHealth claim.</p>
+    </div>
+    <div class="bwin dark vframe rv" id="vframe">
+      <div class="chrome" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="navs"><svg width="15" height="15"><use href="#i-back"/></svg><svg width="15" height="15"><use href="#i-fwd"/></svg></span><span class="addr"><svg width="11" height="11"><use href="#i-lock"/></svg><b>app.dreampcbuild.com</b>/tour</span><span class="tools"><svg width="15" height="15"><use href="#i-share"/></svg><svg width="15" height="15"><use href="#i-plus"/></svg></span></div>
+      <div class="vbox" id="vbox">
+        <video id="tourVideo" preload="none" playsinline controls poster="assets/video/poster.jpg" aria-label="Product tour of the dialysis management system, 4 minutes 52 seconds" data-src="assets/video/dpc-dialysis-tour.mp4"></video>
+        <div class="poster" style="background-image:url(assets/video/poster.jpg)">
+          <button class="play" id="playBtn" aria-label="Play the product tour"><svg width="32" height="32" viewBox="0 0 24 24" fill="#2F6BFF" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+          <div class="plabel"><b>Product tour</b><span class="num">4:52</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="chapters rv" aria-label="Jump to a part of the tour">
+      <button data-t="28"><span>0:28</span>Paper to system</button>
+      <button data-t="58"><span>0:58</span>Owner dashboard</button>
+      <button data-t="94"><span>1:34</span>Multi-branch map</button>
+      <button data-t="128"><span>2:08</span>Treatment floor</button>
+      <button data-t="174"><span>2:54</span>Mobile time in</button>
+      <button data-t="188"><span>3:08</span>HR and payroll</button>
+      <button data-t="246"><span>4:06</span>Questions</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="platform" aria-labelledby="platH">
+  <div class="wrap">
+    <div class="plat-head">
+      <h2 id="platH" class="rv"><span class="lt">One platform for</span> the whole clinic network.</h2>
+      <p class="lead rv">Clinical, financial and people operations share one record across every branch, replacing the paper logs, notebooks and spreadsheets each site keeps today.</p>
+    </div>
+    <div class="mods" id="mods">
+      <div class="mod mod-floor">
+        <div class="mf-head"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><div><h3>Treatment floor</h3><p>A live board of every session, by station and shift. Each station shows what is happening on it now.</p></div></div>
+        <div class="floor" id="floor" aria-hidden="true"></div>
+        <div class="legend" aria-hidden="true"><span><i style="background:#2F6BFF"></i>In session</span><span><i style="background:#F59E0B"></i>Preparing</span><span><i style="background:#8B5CF6"></i>Cleaning</span><span><i style="border:1px dashed #B9C3D9;background:#fff"></i>Free</span></div>
+      </div>
+      <div class="mod"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Schedules</h3><p>Patients booked by shift and station, shared by every nurse.</p></div>
+      <div class="mod"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="12" rx="2"/><path d="M8 21h8M12 15v6"/></svg></span><h3>Machines</h3><p>Every dialysis machine, its status and maintenance due.</p></div>
+      <div class="mod"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><h3>Patient records</h3><p>One directory with profiles and treatment history.</p></div>
+      <div class="mod"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><h3>Billing and PhilHealth</h3><p>Invoices split by payer; claims tracked to payment.</p></div>
+      <div class="mod"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg></span><h3>Stock</h3><p>Supplies per branch, every movement recorded, low items flagged.</p></div>
+      <div class="mod"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></span><h3>HR and payroll</h3><p>Attendance, licenses, leave and payroll from one record.</p></div>
+      <div class="mod mod-rep">
+        <div><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Reports and audit</h3><p>Branch performance, revenue and a full audit trail.</p></div>
+        <div class="rbars" aria-label="Sample revenue this month by branch"><small class="rbars-k">Revenue this month, sample</small><div><span>Davao</span><span class="bar"><i style="width:100%"></i></span><span class="num">₱7.10M</span></div><div><span>Cebu</span><span class="bar"><i style="width:94%"></i></span><span class="num">₱6.65M</span></div><div><span>Pasig</span><span class="bar"><i style="width:87%"></i></span><span class="num">₱6.20M</span></div><div><span>Makati</span><span class="bar"><i style="width:81%"></i></span><span class="num">₱5.75M</span></div><div><span>Quezon City</span><span class="bar"><i style="width:75%"></i></span><span class="num">₱5.30M</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec mb" id="branches" aria-labelledby="mbH">
+  <div class="wrap mb-grid">
+    <div class="mb-copy">
+      <span class="tag"><i></i>Multi-branch</span>
+      <h2 id="mbH" style="margin-top:18px"><span class="lt">See every clinic</span> without the trip.</h2>
+      <p class="lead" style="margin-top:18px">Your branches sit on one live map. Open any of them and its full report is there, the same report its branch manager sees.</p>
+      <div class="mb-steps" id="mbSteps">
+        <button type="button" class="mb-step on" data-i="0" aria-pressed="true"><span class="n">1</span><span><b class="t">Every branch on one map</b><span class="d">Quezon City, Makati, Pasig, Cebu and Davao, with patients on the floor today.</span></span></button>
+        <button type="button" class="mb-step" data-i="1" aria-pressed="false"><span class="n">2</span><span><b class="t">Open a branch in one click</b><span class="d">No travel needed. Pick Cebu and the system takes you there.</span></span></button>
+        <button type="button" class="mb-step" data-i="2" aria-pressed="false"><span class="n">3</span><span><b class="t">Its full report, right away</b><span class="d">Patients, station use, revenue and treatment performance.</span></span></button>
+      </div>
+    </div>
+    <div class="mb-visual" id="mbVisual">
+      <div class="mb-pin">
+        <div class="bwin">
+          <div class="chrome" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="navs"><svg width="15" height="15"><use href="#i-back"/></svg><svg width="15" height="15"><use href="#i-fwd"/></svg></span><span class="addr"><svg width="11" height="11"><use href="#i-lock"/></svg><b>app.dreampcbuild.com</b><span id="mbPath">/branches/map</span></span><span class="tools"><svg width="15" height="15"><use href="#i-share"/></svg><svg width="15" height="15"><use href="#i-plus"/></svg></span></div>
+          <div class="mb-view">
+            <div class="mb-card c1"><img loading="lazy" src="assets/screens/map-100.webp" alt="Live map of the Philippines with branch pins in Quezon City, Cebu and Davao" width="1600" height="900"><div class="mb-label"><em>Live map</em><b>All branches</b></div></div>
+            <div class="mb-card c2"><img loading="lazy" src="assets/screens/map-110.webp" alt="Map zoomed into Cebu with the Cebu branch selected" width="1600" height="900"><div class="mb-label"><em>Branch visit</em><b>Cebu</b></div></div>
+            <div class="mb-card c3"><img loading="lazy" src="assets/screens/dashceb.webp" alt="Cebu branch dashboard with patients today, revenue and station use" width="1600" height="900"><div class="mb-label"><em>Branch report</em><b>Cebu, today</b></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="billing" aria-labelledby="billH">
+  <div class="wrap split">
+    <div class="copy rv">
+      <h2 id="billH"><span class="lt">Billing and PhilHealth,</span> without the spreadsheet.</h2>
+      <p class="lead" style="margin-top:18px">Each treatment becomes an invoice that already knows who pays which part.</p>
+      <div class="payer" id="payer" aria-label="Highlight a payer on the sample invoice">
+        <button type="button" data-p="ph" aria-pressed="false"><i style="background:#3D7BFF"></i>PhilHealth</button>
+        <button type="button" data-p="hmo" aria-pressed="false"><i style="background:#2DD4BF"></i>HMO</button>
+        <button type="button" data-p="co" aria-pressed="false"><i style="background:#8B5CF6"></i>Corporate</button>
+        <button type="button" data-p="pt" aria-pressed="false"><i style="background:#F59E0B"></i>Patient share</button>
+      </div>
+      <ul class="points">
+        <li><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Claims tracked from filing to payment,</b> with what is due soon and what was denied.</span></li>
+        <li><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Unpaid balances by age,</b> so collections start with the oldest.</span></li>
+        <li><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Revenue per branch</b> for today, this week and this month.</span></li>
+      </ul>
+    </div>
+    <div class="bill-vis rv">
+      <div class="bwin">
+        <div class="chrome" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="navs"><svg width="15" height="15"><use href="#i-back"/></svg><svg width="15" height="15"><use href="#i-fwd"/></svg></span><span class="addr"><svg width="11" height="11"><use href="#i-lock"/></svg><b>app.dreampcbuild.com</b>/billing/philhealth</span><span class="tools"><svg width="15" height="15"><use href="#i-share"/></svg><svg width="15" height="15"><use href="#i-plus"/></svg></span></div>
+        <img class="shot" loading="lazy" src="assets/screens/philhealth.webp" alt="PhilHealth claims with claims to file, awaiting payment and denied" width="1600" height="900">
+      </div>
+      <div class="invoice" id="invoice">
+        <div class="inv-h"><div><small>Sample invoice</small><b>Hemodialysis session</b></div><span class="tot num">&#8369;5,000</span></div>
+        <div class="inv-bar" aria-hidden="true"><i data-p="ph" style="flex:52;background:#3D7BFF"></i><i data-p="hmo" style="flex:24;background:#2DD4BF"></i><i data-p="co" style="flex:12;background:#8B5CF6"></i><i data-p="pt" style="flex:12;background:#F59E0B"></i></div>
+        <ul class="inv-l">
+          <li><button type="button" data-p="ph" aria-pressed="false"><i style="background:#3D7BFF"></i>PhilHealth<span>&#8369;2,600</span></button></li>
+          <li><button type="button" data-p="hmo" aria-pressed="false"><i style="background:#2DD4BF"></i>HMO<span>&#8369;1,200</span></button></li>
+          <li><button type="button" data-p="co" aria-pressed="false"><i style="background:#8B5CF6"></i>Corporate<span>&#8369;600</span></button></li>
+          <li><button type="button" data-p="pt" aria-pressed="false"><i style="background:#F59E0B"></i>Patient share<span>&#8369;600</span></button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec hr-wrap" id="hr" aria-labelledby="hrH">
+  <div class="wrap split rev">
+    <div class="hr-vis rv">
+      <div class="hr-stack" id="hrStack">
+        <div class="bwin">
+          <div class="chrome" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="navs"><svg width="15" height="15"><use href="#i-back"/></svg><svg width="15" height="15"><use href="#i-fwd"/></svg></span><span class="addr"><svg width="11" height="11"><use href="#i-lock"/></svg><b>app.dreampcbuild.com</b>/hrm/payroll</span><span class="tools"><svg width="15" height="15"><use href="#i-share"/></svg><svg width="15" height="15"><use href="#i-plus"/></svg></span></div>
+          <img class="shot" loading="lazy" src="assets/screens/hrpayroll.webp" alt="Payroll for the Quezon City branch with gross pay, deductions and net pay per staff member" width="1600" height="900">
+        </div>
+        <div class="phone" id="hrPhone">
+          <i class="sb-btn p"></i><i class="sb-btn a"></i><i class="sb-btn v1"></i><i class="sb-btn v2"></i>
+          <div class="frame"><div class="bezel"><div class="scr">
+            <div class="sbar"><span id="hrClock">5:52</span><span class="si"><svg viewBox="0 0 18 12" fill="currentColor"><use href="#i-sig"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><use href="#i-wifi"/></svg><svg viewBox="0 0 27 12" fill="currentColor"><use href="#i-bat"/></svg></span></div>
+            <div class="island"></div>
+            <img class="s-in" loading="lazy" src="assets/screens/mobile-in.webp" alt="Phone with time in recorded at 5:52 AM" width="585" height="1266">
+            <img class="s-out" loading="lazy" src="assets/screens/mobile-out.webp" alt="Phone with time out recorded at 2:04 PM" width="585" height="1266" style="opacity:0">
+            <span class="home"></span>
+          </div></div></div>
+        </div>
+      </div>
+      <div class="seg" role="tablist" aria-label="Phone screen" id="seg">
+        <span class="seg-pill" aria-hidden="true"></span>
+        <button role="tab" aria-selected="true" data-s="in">Time in</button>
+        <button role="tab" aria-selected="false" data-s="out">Time out</button>
+      </div>
+    </div>
+    <div class="copy rv">
+      <span class="tag"><i></i>HR and payroll</span>
+      <h2 id="hrH" style="margin-top:18px"><span class="lt">Your people, every branch,</span> one record.</h2>
+      <p class="lead" style="margin-top:18px">From the first time in of the morning to the payslip at the cutoff, HR works from the same data.</p>
+      <div class="hr-list" id="hrList">
+        <div class="hr-item"><b>Time in from the phone</b><span>With photo and location at the center.</span></div>
+        <div class="hr-item"><b>Attendance register</b><span>Late and missing punches flagged.</span></div>
+        <div class="hr-item"><b>Licenses and credentials</b><span>PRC renewals flagged early.</span></div>
+        <div class="hr-item"><b>Leave management</b><span>Requests, approvals and balances.</span></div>
+        <div class="hr-item"><b>Duty roster</b><span>Who works which day and shift.</span></div>
+        <div class="hr-item"><b>Payroll</b><span>Computed from attendance, then approved.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="roles" aria-labelledby="rolesH">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 id="rolesH"><span class="lt">The right view for</span> every role.</h2>
+      <p class="lead">Each person signs in to the work they own, limited to the branches they are assigned to.</p>
+    </div>
+    <div class="rtable rv" role="table" aria-label="Roles and what they see">
+      <div class="rrow rh" role="row"><span role="columnheader">Role</span><span role="columnheader">Works on</span><span role="columnheader">Scope</span></div>
+      <div class="rrow" role="row"><span role="cell"><i class="av" style="background:#3D7BFF">AR</i>Owner</span><span role="cell">Revenue, sessions, claims and performance of every branch</span><span role="cell"><b class="sc">All branches</b></span></div>
+      <div class="rrow" role="row"><span role="cell"><i class="av" style="background:#0F8F82">MS</i>Head nurse</span><span role="cell">Treatment floor, schedules, machines and patients</span><span role="cell"><b class="sc">Own branch</b></span></div>
+      <div class="rrow" role="row"><span role="cell"><i class="av" style="background:#7C4DEB">NC</i>HR officer</span><span role="cell">Attendance, licenses, leave and payroll</span><span role="cell"><b class="sc">Assigned branches</b></span></div>
+      <div class="rrow" role="row"><span role="cell"><i class="av" style="background:#B86A0E">JM</i>Billing officer</span><span role="cell">Invoices, payments and PhilHealth claims</span><span role="cell"><b class="sc">Own branch</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-dark" id="security" aria-labelledby="secH">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 id="secH"><span class="lt">Patient data,</span> handled with care.</h2>
+      <p class="lead">Access follows each person's role and branch, sensitive actions go through approval, and every change is recorded.</p>
+    </div>
+    <div class="sgrid rv" id="sgrid">
+      <div class="scell"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11l2 2 3-4"/></svg><h3>Access by role</h3><p>Staff see only what their role allows: clinical, HR, finance or all branches.</p></div>
+      <div class="scell"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg><h3>Access by branch</h3><p>A Cebu nurse works in Cebu. The owner sees every branch.</p></div>
+      <div class="scell"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><h3>Approvals</h3><p>Payroll and other sensitive changes wait for the right approver.</p></div>
+      <div class="scell"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg><h3>Audit log</h3><p>Every action saved with who did it and when. Built with the Data Privacy Act of 2012 in mind.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rollout" aria-labelledby="roH">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 id="roH"><span class="lt">Rolled out</span> branch by branch.</h2>
+      <p class="lead">Each branch goes live on its own schedule, so operations never stop.</p>
+    </div>
+    <ol class="steps" id="steps">
+      <li><span class="sn">1</span><h3>Set up your network</h3><p>Regions, branches, stations and machines, configured to match your clinics.</p></li>
+      <li><span class="sn">2</span><h3>Define roles and access</h3><p>Who sees which modules and which branches, before anyone signs in.</p></li>
+      <li><span class="sn">3</span><h3>Train each team</h3><p>Nurses, billing, HR and branch managers learn the screens they will use.</p></li>
+      <li><span class="sn">4</span><h3>Go live per branch</h3><p>Start with one branch, then add the rest as each team is ready.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:0" aria-labelledby="faqH">
+  <div class="wrap">
+    <div class="sec-head center rv"><h2 id="faqH"><span class="lt">Questions</span> clients ask.</h2></div>
+    <div class="faq" id="faqList">
+      <details class="rv" open><summary>Can each branch see only its own records?<span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p>Yes. Access is set per role and per branch. Staff in one branch work only with that branch's patients and records, while the owner can see every branch.</p></div></details>
+      <details class="rv"><summary>Does it handle PhilHealth?<span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p>Yes. Invoices split the PhilHealth share from the HMO, corporate and patient shares, and every claim is tracked from filing to payment.</p></div></details>
+      <details class="rv"><summary>Is every change recorded?<span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p>Yes. Every action is saved to the audit log with who did it and when, and clinical and financial records are never silently deleted.</p></div></details>
+      <details class="rv"><summary>Can staff time in from their phone?<span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p>Yes. Staff time in and out from their phone with a photo and their location at the center. Late and missing punches are flagged for HR and payroll.</p></div></details>
+      <details class="rv"><summary>Can we add more branches later?<span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p>Yes. Regions and branches are added from settings, and each new branch appears on the map and in every report.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-sec" id="demo" aria-labelledby="ctaH">
+  <div class="wrap">
+    <div class="cta-card rv">
+      <div style="position:relative">
+        <h2 id="ctaH"><span class="lt">See it running on</span> your branches.</h2>
+        <p class="lead">Tell us about your clinics and we will walk you through the system with your branches, roles and workflow in mind.</p>
+        <div class="sub"><a class="btn btn-ghost" href="#tour"><span class="pi"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>Watch the tour again</a></div>
+      </div>
+      <form id="demoForm" novalidate>
+        <label>Full name<input name="name" autocomplete="name" required aria-describedby="e-name"><span class="ferr" id="e-name"></span></label>
+        <label>Clinic or company<input name="company" autocomplete="organization" required aria-describedby="e-company"><span class="ferr" id="e-company"></span></label>
+        <label>Number of branches<select name="branches" required aria-describedby="e-branches"><option value="">Choose</option><option>1</option><option>2 to 5</option><option>6 to 20</option><option>More than 20</option></select><span class="ferr" id="e-branches"></span></label>
+        <label>Mobile number<input name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="0917 123 4567" required aria-describedby="e-mobile"><span class="ferr" id="e-mobile"></span></label>
+        <label class="full">Work email<input name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="e-email"><span class="ferr" id="e-email"></span></label>
+        <button class="btn btn-primary full" type="submit">Book a demo<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 6l6 6-6 6"/></svg></button>
+        <p class="fine full">We use these details only to contact you about a demo.</p>
+        <div class="ok" id="formOk" role="status"><div class="ring"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Demo request sent.</h3><p style="color:var(--muted)">We will contact you to set a schedule.</p></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a class="brand" href="#top"><img src="assets/brand/mark.png" alt="" width="30" height="42"><div><b>Dream PC Build</b><span>and IT Solutions Inc.</span></div></a>
+        <p>The operating system for multi-branch dialysis networks in the Philippines.</p>
+        <a class="btn btn-primary btn-sm mag" href="#demo">Book a demo<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 6l6 6-6 6"/></svg></a>
+      </div>
+      <nav class="ft-col" aria-label="Product"><b>Product</b><a href="#platform">Platform</a><a href="#branches">Multi-branch</a><a href="#billing">Billing and PhilHealth</a><a href="#hr">HR and payroll</a></nav>
+      <nav class="ft-col" aria-label="Trust"><b>Trust</b><a href="#roles">Roles and access</a><a href="#security">Security</a><a href="#rollout">Rollout</a></nav>
+      <nav class="ft-col" aria-label="Resources"><b>Resources</b><a href="#tour">Product tour</a><a href="#faq">FAQ</a><a href="#demo">Book a demo</a></nav>
+    </div>
+    <div class="ft-bot">
+      <div class="grp"><span>&copy; 2026 Dream PC Build and IT Solutions Inc.</span><span class="dp"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Built with the Data Privacy Act of 2012 in mind</span></div>
+      <a class="totop" href="#top">Back to top<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/vendor/motion.min.js"></script>
+<script>
+/* Where demo requests go. Set before publishing; until then the form only confirms on screen. */
+const DEMO_EMAIL = '';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const desk = () => matchMedia('(min-width: 1021px)').matches;
+const M = window.Motion || null;
+const EASE = [0.22, 1, 0.36, 1];
+const SPRING = { type: 'spring', stiffness: 320, damping: 26 };
+const anim = (el, kf, opt) => (M && !reduce ? M.animate(el, kf, opt) : (Object.entries(kf).forEach(([k, v]) => { const last = Array.isArray(v) ? v[v.length - 1] : v; if (k === 'opacity') el.style.opacity = last; }), Promise.resolve()));
+if (reduce || !M) document.documentElement.classList.add('no-motion');
+
+/* smooth scrolling (Lenis) wired to GSAP's clock */
+let lenis = null;
+if (!reduce && window.Lenis && window.gsap) {
+  lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+  gsap.registerPlugin(ScrollTrigger);
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+const goTo = (el, off = -76) => { if (lenis) lenis.scrollTo(el, { offset: off, duration: 1.2 }); else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute('href'); const el = id === '#top' ? document.body : document.querySelector(id); if (!el) return;
+  e.preventDefault(); goTo(el, id === '#top' ? 0 : -76); history.replaceState(null, '', id);
+  if (id === '#top') document.getElementById('top').focus?.();
+});
+
+/* header: glass on scroll, mobile sheet, section indicator */
+const hdr = document.getElementById('hdr');
+const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 10);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const menuBtn = document.getElementById('menuBtn'), sheet = document.getElementById('sheet');
+menuBtn.addEventListener('click', () => { const o = sheet.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); if (o) anim(sheet, { opacity: [0, 1], y: [-8, 0] }, { duration: 0.25, ease: EASE }); });
+sheet.addEventListener('click', (e) => { if (e.target.closest('a')) { sheet.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
+const navLinks = [...document.querySelectorAll('#nav a')], pill = document.querySelector('#nav .pill');
+const setNav = (id) => {
+  const a = navLinks.find((l) => l.getAttribute('href') === '#' + id);
+  navLinks.forEach((l) => l.classList.toggle('on', l === a));
+  if (!a) { anim(pill, { opacity: 0 }, { duration: 0.2 }); pill.style.opacity = 0; return; }
+  if (M && !reduce) M.animate(pill, { x: a.offsetLeft, width: a.offsetWidth, opacity: 1 }, SPRING);
+  else { pill.style.transform = `translateX(${a.offsetLeft}px)`; pill.style.width = a.offsetWidth + 'px'; pill.style.opacity = 1; }
+};
+const navIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setNav(e.target.id); }), { rootMargin: '-45% 0px -50% 0px' });
+['top', 'platform', 'branches', 'hr', 'security', 'faq', 'demo'].forEach((id) => { const s = id === 'top' ? document.querySelector('.hero') : document.getElementById(id); if (s) { if (id === 'top') s.id = s.id || 'hero'; navIO.observe(s); } });
+
+/* video: attach the source near the viewport, custom play, chapters that follow playback */
+const vid = document.getElementById('tourVideo'), vbox = document.getElementById('vbox');
+const chapters = [...document.querySelectorAll('.chapters button')];
+const loadVid = () => { if (!vid.getAttribute('src')) { vid.src = vid.dataset.src; vid.preload = 'metadata'; } };
+new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { loadVid(); io.disconnect(); } }, { rootMargin: '600px' }).observe(vbox);
+const play = (t) => { loadVid(); vbox.classList.add('playing'); if (t != null) { const seek = () => { vid.currentTime = t; }; vid.readyState >= 1 ? seek() : vid.addEventListener('loadedmetadata', seek, { once: true }); } vid.play().catch(() => {}); };
+document.getElementById('playBtn').addEventListener('click', () => play());
+chapters.forEach((b) => b.addEventListener('click', () => { play(+b.dataset.t); goTo(document.getElementById('vframe'), -110); }));
+vid.addEventListener('play', () => vbox.classList.add('playing'));
+vid.addEventListener('timeupdate', () => { let k = -1; chapters.forEach((b, i) => { if (vid.currentTime >= +b.dataset.t - 0.5) k = i; }); chapters.forEach((b, i) => b.classList.toggle('on', i === k)); });
+
+/* form: errors next to each field */
+const form = document.getElementById('demoForm');
+const MSG = { name: 'Enter your full name.', company: 'Enter your clinic or company.', branches: 'Choose how many branches you have.', mobile: 'Enter a mobile number like 0917 123 4567.', email: 'Enter a work email like name@clinic.com.' };
+const check = (el) => { const ok = el.checkValidity() && (el.name !== 'mobile' || /^[0-9+\s-]{10,16}$/.test(el.value.trim())); el.setAttribute('aria-invalid', !ok); document.getElementById('e-' + el.name).textContent = ok ? '' : MSG[el.name]; return ok; };
+[...form.elements].filter((el) => el.name).forEach((el) => el.addEventListener('blur', () => { if (el.value) check(el); }));
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const fields = [...form.elements].filter((el) => el.name); const bad = fields.filter((el) => !check(el));
+  if (bad.length) { bad[0].focus(); bad.forEach((el) => anim(el, { x: [0, -6, 6, -4, 4, 0] }, { duration: 0.4 })); return; }
+  const d = Object.fromEntries(new FormData(form));
+  if (DEMO_EMAIL) location.href = `mailto:${DEMO_EMAIL}?subject=${encodeURIComponent('Demo request: ' + d.company)}&body=${encodeURIComponent(`Name: ${d.name}\nClinic or company: ${d.company}\nBranches: ${d.branches}\nMobile: ${d.mobile}\nEmail: ${d.email}`)}`;
+  const ok = document.getElementById('formOk'); ok.classList.add('show');
+  anim(ok, { opacity: [0, 1] }, { duration: 0.3 }); anim(ok.querySelector('.ring'), { scale: [0.5, 1] }, { type: 'spring', stiffness: 380, damping: 16 });
+});
+
+/* FAQ: answers open and close with height, not a jump */
+document.querySelectorAll('#faqList details').forEach((d) => {
+  const s = d.querySelector('summary'), a = d.querySelector('.a');
+  s.addEventListener('click', (e) => {
+    if (!M || reduce) return;
+    e.preventDefault();
+    if (!d.open) { d.open = true; M.animate(a, { height: [0, a.scrollHeight], opacity: [0, 1] }, { duration: 0.38, ease: EASE }).then(() => { a.style.height = ''; }); }
+    else { M.animate(a, { height: [a.offsetHeight, 0], opacity: [1, 0] }, { duration: 0.26, ease: EASE }).then(() => { d.open = false; a.style.height = ''; a.style.opacity = ''; }); }
+  });
+});
+
+/* billing: highlight one payer across the chips, the bar and the invoice lines */
+const payEls = [...document.querySelectorAll('#payer [data-p], #invoice [data-p]')];
+let payAuto = true, payI = 0;
+const payKeys = ['ph', 'hmo', 'co', 'pt'];
+const highlight = (p) => {
+  payEls.forEach((el) => { const on = el.dataset.p === p; el.classList.toggle('dim', p && !on); if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', on); if (el.tagName === 'I') el.style.transform = on ? 'scaleY(1.5)' : ''; });
+};
+payEls.filter((el) => el.tagName === 'BUTTON').forEach((b) => {
+  b.addEventListener('click', () => { payAuto = false; highlight(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.p); });
+  if (fine) { b.addEventListener('pointerenter', () => { payAuto = false; highlight(b.dataset.p); }); }
+});
+document.getElementById('invoice').addEventListener('pointerleave', () => { if (fine && !payAuto) highlight(null); });
+document.getElementById('payer').addEventListener('pointerleave', () => { if (fine && !payAuto) highlight(null); });
+
+/* HR phone: switch between the time in and time out screens */
+const seg = document.getElementById('seg'), segPill = seg.querySelector('.seg-pill'), segBtns = [...seg.querySelectorAll('button')];
+const sIn = document.querySelector('#hrPhone .s-in'), sOut = document.querySelector('#hrPhone .s-out'), hrClock = document.getElementById('hrClock');
+let segAuto = true;
+const placePill = (b, instant) => { const kf = { x: b.offsetLeft - 4, width: b.offsetWidth }; if (M && !reduce && !instant) M.animate(segPill, kf, SPRING); else { segPill.style.transform = `translateX(${kf.x}px)`; segPill.style.width = kf.width + 'px'; } };
+const setSeg = (s, instant) => {
+  segBtns.forEach((b) => b.setAttribute('aria-selected', b.dataset.s === s));
+  placePill(segBtns.find((b) => b.dataset.s === s), instant);
+  const show = s === 'in' ? sIn : sOut, hide = s === 'in' ? sOut : sIn;
+  hrClock.textContent = s === 'in' ? '5:52' : '2:04';
+  if (M && !reduce && !instant) { M.animate(hide, { opacity: 0, y: -10 }, { duration: 0.25 }); M.animate(show, { opacity: [0, 1], y: [14, 0] }, { duration: 0.45, ease: EASE }); }
+  else { hide.style.opacity = 0; show.style.opacity = 1; }
+};
+segBtns.forEach((b) => b.addEventListener('click', () => { segAuto = false; setSeg(b.dataset.s); }));
+requestAnimationFrame(() => setSeg('in', true));
+addEventListener('resize', () => placePill(segBtns.find((b) => b.getAttribute('aria-selected') === 'true'), true));
+
+/* multi-branch: steps are controls; on desktop they scroll the pinned story, on mobile they switch the screen */
+const mbSteps = [...document.querySelectorAll('.mb-step')], mbCards = [...document.querySelectorAll('.mb-card')], mbPath = document.getElementById('mbPath');
+const PATHS = ['/branches/map', '/branches/map/cebu', '/branches/cebu/dashboard'];
+let mbIdx = 0, mbST = null;
+const setStep = (i) => { if (i === mbIdx && mbSteps[i].classList.contains('on')) return; mbIdx = i; mbSteps.forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-pressed', k === i); }); mbPath.textContent = PATHS[i]; };
+const showCard = (i) => {
+  setStep(i);
+  mbCards.forEach((c, k) => { if (k === i) { c.style.zIndex = 2; anim(c, { opacity: [0, 1], scale: [1.04, 1] }, { duration: 0.6, ease: EASE }); if (!M || reduce) c.style.opacity = 1; } else { c.style.zIndex = 1; anim(c, { opacity: 0 }, { duration: 0.4, delay: 0.15 }); if (!M || reduce) c.style.opacity = 0; } });
+};
+mbSteps.forEach((s, i) => s.addEventListener('click', () => {
+  if (desk() && mbST && !reduce) { const at = [0.12, 0.55, 0.92][i]; const y = mbST.start + (mbST.end - mbST.start) * at; lenis ? lenis.scrollTo(y, { duration: 1.4 }) : scrollTo({ top: y, behavior: 'smooth' }); }
+  else showCard(i);
+}));
+
+/* treatment floor: twelve stations, each showing its current state (sample) */
+const floor = document.getElementById('floor');
+const ST_LABEL = { on: 'In session', prep: 'Preparing', clean: 'Cleaning', free: 'Free' };
+const ST_NEXT = { free: 'prep', prep: 'on', on: 'clean', clean: 'free' };
+const ST_INIT = ['on', 'on', 'prep', 'on', 'clean', 'on', 'on', 'free', 'on', 'prep', 'on', 'on'];
+const SHIFT = ['AM', 'AM', 'AM', 'AM', 'AM', 'AM', 'MID', 'MID', 'MID', 'MID', 'MID', 'MID'];
+const stations = ST_INIT.map((st, i) => {
+  const el = document.createElement('div'); el.className = 'st';
+  el.innerHTML = `<b>S${String(i + 1).padStart(2, '0')}<em>${SHIFT[i]}</em></b><span></span><i class="pg"><i></i></i>`;
+  floor.appendChild(el); return el;
+});
+const setSt = (el, st) => { el.dataset.s = st; el.querySelector('span').textContent = ST_LABEL[st]; el.querySelector('.pg i').style.width = st === 'on' ? (25 + Math.random() * 60).toFixed(0) + '%' : '0'; };
+stations.forEach((el, i) => setSt(el, ST_INIT[i]));
+
+/* pointer lights on the module grid and the security grid */
+const glowGrid = (grid, cellSel) => {
+  if (!fine) return;
+  const cells = [...grid.querySelectorAll(cellSel)];
+  grid.addEventListener('pointermove', (e) => {
+    const g = grid.getBoundingClientRect(); grid.style.setProperty('--gx', e.clientX - g.left + 'px'); grid.style.setProperty('--gy', e.clientY - g.top + 'px');
+    cells.forEach((c) => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', e.clientX - r.left + 'px'); c.style.setProperty('--y', e.clientY - r.top + 'px'); });
+  });
+  grid.addEventListener('pointerleave', () => { grid.style.setProperty('--gx', '-999px'); grid.style.setProperty('--gy', '-999px'); cells.forEach((c) => { c.style.setProperty('--x', '-999px'); c.style.setProperty('--y', '-999px'); }); });
+};
+glowGrid(document.getElementById('mods'), '.mod');
+glowGrid(document.getElementById('sgrid'), '.scell');
+
+/* Motion: springy magnetic buttons, press feedback, staggered groups, the live activity toast */
+if (M && !reduce) {
+  const { animate, inView, stagger } = M;
+  document.querySelectorAll('.btn, .play, .chapters button, .payer button, .seg button').forEach((b) => {
+    b.addEventListener('pointerdown', () => animate(b, { scale: 0.96 }, { type: 'spring', stiffness: 600, damping: 30 }));
+    const up = () => animate(b, { scale: 1 }, { type: 'spring', stiffness: 500, damping: 18 });
+    b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up);
+  });
+  if (fine) document.querySelectorAll('.mag, .play').forEach((el) => {
+    const k = el.classList.contains('play') ? 0.22 : 0.28;
+    el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); animate(el, { x: (e.clientX - r.left - r.width / 2) * k, y: (e.clientY - r.top - r.height / 2) * k }, { type: 'spring', stiffness: 260, damping: 18, mass: 0.6 }); });
+    el.addEventListener('pointerleave', () => animate(el, { x: 0, y: 0 }, { type: 'spring', stiffness: 260, damping: 14 }));
+  });
+  if (fine) document.querySelectorAll('.mod').forEach((m) => {
+    const ic = m.querySelector('.mi');
+    m.addEventListener('pointerenter', () => animate(ic, { scale: 1.1, rotate: -6 }, { type: 'spring', stiffness: 400, damping: 14 }));
+    m.addEventListener('pointerleave', () => animate(ic, { scale: 1, rotate: 0 }, { type: 'spring', stiffness: 400, damping: 18 }));
+  });
+  const group = (sel, items, y = 24) => { const els = document.querySelectorAll(items); els.forEach((el) => { el.style.opacity = 0; }); inView(sel, () => { animate(els, { opacity: [0, 1], y: [y, 0] }, { delay: stagger(0.07), duration: 0.7, ease: EASE }); }, { amount: 0.25 }); };
+  group('#mods', '.mod');
+  inView('.rbars', () => { animate('.rbars .bar i', { scaleX: [0, 1] }, { delay: stagger(0.08, { startDelay: 0.3 }), duration: 0.9, ease: EASE }); }, { amount: 0.5 });
+  inView('#floor', () => {
+    const t = setInterval(() => {
+      if (document.hidden) return;
+      const el = stations[Math.floor(Math.random() * stations.length)];
+      setSt(el, ST_NEXT[el.dataset.s]);
+      animate(el, { scale: [0.94, 1] }, { type: 'spring', stiffness: 420, damping: 18 });
+    }, 1500);
+    const g = setInterval(() => stations.forEach((el) => { if (el.dataset.s === 'on') { const b = el.querySelector('.pg i'); b.style.width = Math.min(100, parseFloat(b.style.width) + 4) + '%'; } }), 900);
+    return () => { clearInterval(t); clearInterval(g); };
+  }, { amount: 0.3 });
+  group('#hrList', '.hr-item', 16);
+  group('.rtable', '.rrow:not(.rh)', 12);
+
+  /* invoice: cycle through payers until someone touches it */
+  inView('#invoice', () => {
+    const t = setInterval(() => { if (!payAuto) return clearInterval(t); highlight(payKeys[payI++ % 4]); }, 1900);
+    return () => clearInterval(t);
+  }, { amount: 0.6 });
+  /* HR phone: alternate in/out until someone picks one */
+  inView('#hrStack', () => {
+    const t = setInterval(() => { if (!segAuto) return clearInterval(t); setSeg(segBtns[0].getAttribute('aria-selected') === 'true' ? 'out' : 'in'); }, 3600);
+    return () => clearInterval(t);
+  }, { amount: 0.5 });
+}
+
+/* hero toast: what is happening across the network right now */
+const FEED = [
+  ['Session completed', 'Cebu, station 4', '9:41', '#2F6BFF', 'M3 12h4l3-8 4 16 3-8h4'],
+  ['Time in recorded', 'Makati, head nurse', '9:42', '#0F9F8C', 'M12 8v4l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'],
+  ['PhilHealth claim paid', 'Quezon City', '9:44', '#7C4DEB', 'M3 6h18v13H3zM3 10h18'],
+  ['Low stock flagged', 'Davao, dialyzers', '9:45', '#B86A0E', 'M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8'],
+  ['Payroll approved', 'Pasig, Dec 1 to 15', '9:47', '#16A34A', 'M5 12.5l4.5 4.5L19 7.5'],
+];
+const tEl = { box: document.getElementById('toast'), ic: document.getElementById('toastIc'), t: document.getElementById('toastT'), s: document.getElementById('toastS'), tm: document.getElementById('toastTm') };
+const setToast = ([t, s, tm, c, d]) => { tEl.t.textContent = t; tEl.s.textContent = s; tEl.tm.textContent = tm; tEl.ic.style.background = c + '1F'; tEl.ic.style.color = c; tEl.ic.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`; };
+setToast(FEED[0]);
+if (M && !reduce) {
+  let fi = 0;
+  M.inView('.hero', () => {
+    const t = setInterval(async () => {
+      if (document.hidden) return;
+      await M.animate(tEl.box, { opacity: 0, y: -10, scale: 0.98 }, { duration: 0.22 });
+      setToast(FEED[++fi % FEED.length]);
+      M.animate(tEl.box, { opacity: [0, 1], y: [12, 0], scale: [0.98, 1] }, { type: 'spring', stiffness: 260, damping: 22 });
+    }, 3200);
+    return () => clearInterval(t);
+  });
+}
+
+/* GSAP: one hero entrance, quiet reveals, depth on the hero, the pinned multi-branch story */
+if (window.gsap && !reduce) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.timeline({ defaults: { ease: 'expo.out' } })
+    .from('.hero h1 .l > span', { yPercent: 110, duration: 1.15, stagger: 0.09 })
+    .from('[data-h]', { y: 16, opacity: 0, duration: 0.9, stagger: 0.07 }, 0.15)
+    .from('#heroBrowser', { y: 50, opacity: 0, scale: 0.97, duration: 1.3 }, 0.2)
+    .from('#heroPhone', { y: 70, opacity: 0, duration: 1.2 }, 0.35)
+    .from('#chip1', { y: 14, opacity: 0, duration: 0.8 }, 0.7)
+    .from('#toast', { y: 18, opacity: 0, duration: 0.8 }, 0.9)
+    .from('#globe', { opacity: 0, duration: 2, ease: 'power2.out' }, 0);
+  gsap.to('#heroPhone', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('#prog', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+
+  /* hero mockups tilt toward the pointer */
+  if (fine) {
+    const tilt = document.getElementById('tilt'), stage = document.getElementById('stage');
+    const rx = gsap.quickTo(tilt, 'rotationX', { duration: 0.9, ease: 'power3' }), ry = gsap.quickTo(tilt, 'rotationY', { duration: 0.9, ease: 'power3' });
+    document.querySelector('.hero').addEventListener('pointermove', (e) => { const r = stage.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - 0.5) * 9); rx(-((e.clientY - r.top) / r.height - 0.5) * 7); });
+    document.querySelector('.hero').addEventListener('pointerleave', () => { rx(0); ry(0); });
+  }
+
+  gsap.utils.toArray('.rv').forEach((el) => gsap.from(el, { y: 28, opacity: 0, duration: 0.95, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
+  gsap.from('#vframe', { scale: 0.94, ease: 'none', scrollTrigger: { trigger: '#tour', start: 'top 85%', end: 'top 20%', scrub: true } });
+  gsap.from('#hrPhone', { y: 60, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '#hrStack', start: 'top 75%', once: true } });
+  gsap.from('#invoice', { y: 40, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.2, scrollTrigger: { trigger: '#invoice', start: 'top 92%', once: true } });
+
+  const steps = [...document.querySelectorAll('#steps li')];
+  ScrollTrigger.create({ trigger: '#steps', start: 'top 80%', end: 'bottom 55%', scrub: true, onUpdate: (st) => { const k = Math.min(3, Math.floor(st.progress * 4.2)); steps.forEach((s, i) => s.classList.toggle('on', i <= k)); } });
+
+  ScrollTrigger.matchMedia({
+    '(min-width: 1021px)': () => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: '#mbVisual', start: 'top 110px', end: 'bottom bottom', scrub: 0.6,
+        onUpdate: (st) => setStep(st.progress < 0.36 ? 0 : st.progress < 0.7 ? 1 : 2) } })
+        .fromTo('.mb-card.c1 img', { scale: 1 }, { scale: 1.16, transformOrigin: '62% 62%', duration: 1, ease: 'none' })
+        .to('.mb-card.c2', { opacity: 1, duration: 0.25 }, 0.75)
+        .fromTo('.mb-card.c2 img', { scale: 1.1 }, { scale: 1, duration: 0.6, ease: 'none' }, 0.75)
+        .to('.mb-card.c3', { opacity: 1, duration: 0.25 }, 1.45)
+        .fromTo('.mb-card.c3 img', { scale: 1.06 }, { scale: 1, duration: 0.6, ease: 'none' }, 1.45)
+        .to({}, { duration: 0.3 });
+      mbST = tl.scrollTrigger;
+      return () => { mbST = null; mbCards.forEach((c) => { c.style.opacity = ''; c.style.zIndex = ''; }); };
+    },
+  });
+} else {
+  document.querySelectorAll('#steps li').forEach((s) => s.classList.add('on'));
+}
+</script>
+
+<script type="module">
+/* Three.js: the branch network behind the hero. A dotted globe turned toward the Philippines,
+   each branch lit and linked by arcs that carry a moving pulse. It follows the pointer and turns as you scroll. */
+import * as THREE from './assets/vendor/three.module.min.js';
+const canvas = document.getElementById('globe');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { canvas.remove(); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+camera.position.set(0, 0, 6.2);
+const root = new THREE.Group(); scene.add(root);
+const R = 1.6;
+const ll = (lat, lon, r = R) => { const p = (90 - lat) * Math.PI / 180, t = (lon + 180) * Math.PI / 180; return new THREE.Vector3(-r * Math.sin(p) * Math.cos(t), r * Math.cos(p), r * Math.sin(p) * Math.sin(t)); };
+
+const N = 2600, pos = new Float32Array(N * 3);
+for (let i = 0; i < N; i++) { const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = Math.PI * (3 - Math.sqrt(5)) * i; pos[i * 3] = Math.cos(th) * r * R; pos[i * 3 + 1] = y * R; pos[i * 3 + 2] = Math.sin(th) * r * R; }
+const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+root.add(new THREE.Points(dg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
+  uniforms: { c1: { value: new THREE.Color('#3D7BFF') }, c2: { value: new THREE.Color('#8B5CF6') }, px: { value: renderer.getPixelRatio() } },
+  vertexShader: `uniform float px; varying float vF; varying float vY; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.); vec3 n = normalize(mat3(modelViewMatrix) * position); vF = clamp(n.z, 0., 1.); vY = position.y; gl_PointSize = (1.6 + 1.6 * vF) * px; gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `uniform vec3 c1; uniform vec3 c2; varying float vF; varying float vY; void main(){ vec2 d = gl_PointCoord - .5; if (dot(d,d) > .25) discard; gl_FragColor = vec4(mix(c2, c1, smoothstep(-1.2, 1.2, vY)), .08 + .42 * vF); }` })));
+root.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.002, 64, 64), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.BackSide,
+  vertexShader: `varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
+  fragmentShader: `varying vec3 vN; void main(){ float a = pow(1. - abs(vN.z), 3.); gl_FragColor = vec4(.24,.48,1., a * .35); }` })));
+
+const glow = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.25, 'rgba(255,255,255,.9)'); gr.addColorStop(.5, 'rgba(255,255,255,.25)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+const B = [[14.5509, 121.0509, '#2F6BFF', .2], [14.6507, 121.0494, '#3D7BFF', .13], [14.5547, 121.0244, '#3D7BFF', .13], [14.5764, 121.0851, '#3D7BFF', .13], [10.3157, 123.8854, '#14B8A6', .15], [7.0731, 125.6128, '#14B8A6', .15]];
+const nodes = B.map(([la, lo, c, s], i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: c, transparent: true, depthWrite: false })); sp.position.copy(ll(la, lo, R * 1.01)); sp.scale.setScalar(s); sp.userData = { s, ph: i * 1.3 }; root.add(sp); return sp; });
+const arcs = [], hq = ll(14.5509, 121.0509);
+const arc = (a, b, lift, color) => {
+  const mid = a.clone().add(b).multiplyScalar(.5); mid.setLength(R + lift);
+  const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
+  root.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(80)), new THREE.LineBasicMaterial({ color, transparent: true, opacity: .55 })));
+  const p = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: '#5EEAD4', transparent: true, depthWrite: false })); p.scale.setScalar(.09); root.add(p);
+  arcs.push({ curve, p, off: arcs.length * .27 });
+};
+arc(hq, ll(10.3157, 123.8854), .55, '#3D7BFF');
+arc(hq, ll(7.0731, 125.6128), .8, '#8B5CF6');
+arc(ll(10.3157, 123.8854), ll(7.0731, 125.6128), .3, '#2DD4BF');
+arc(hq, ll(14.6507, 121.0494), .06, '#3D7BFF');
+arc(hq, ll(14.5764, 121.0851), .05, '#3D7BFF');
+
+root.quaternion.setFromUnitVectors(ll(11.5, 123.2).normalize(), new THREE.Vector3(0, 0, 1));
+root.quaternion.premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-.12, -.38, 0)));
+const startQ = root.quaternion.clone();
+
+let mx = 0, my = 0, tx = 0, ty = 0, sc = 0;
+addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
+const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+new ResizeObserver(size).observe(canvas); size();
+let visible = true; new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(canvas);
+const clock = new THREE.Clock(), q = new THREE.Quaternion(), eu = new THREE.Euler();
+const draw = (t) => {
+  mx += (tx - mx) * .05; my += (ty - my) * .05;
+  sc += (Math.min(scrollY / innerHeight, 1.2) - sc) * .08;
+  eu.set(my * .22 + sc * .12, Math.sin(t * .12) * .2 + mx * .4 + sc * .7, 0); q.setFromEuler(eu);
+  root.quaternion.copy(startQ).premultiply(q);
+  for (const a of arcs) { const k = (t * .22 + a.off) % 1; a.p.position.copy(a.curve.getPoint(k)); a.p.material.opacity = Math.sin(k * Math.PI); }
+  for (const n of nodes) n.scale.setScalar(n.userData.s * (1 + .25 * Math.sin(t * 2 + n.userData.ph)));
+  renderer.render(scene, camera);
+};
+if (reduce) draw(1.2);
+else (function loop() { requestAnimationFrame(loop); if (visible) draw(clock.getElapsedTime()); })();
+</script>
+</body>
+</html>

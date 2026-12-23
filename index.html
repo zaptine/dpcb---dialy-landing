@@ -219,20 +219,23 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--in
 .rail a.on span{color:var(--accent-ink)}
 @media (max-width:1279px){.rail{display:none}}
 /* mobile sheet */
-.sheet{position:fixed;inset:var(--hdr) 0 0 0;z-index:49;padding:12px var(--gut) calc(24px + env(safe-area-inset-bottom));background:var(--bg);display:flex;flex-direction:column;gap:6px;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility .25s}
+.sheet{position:fixed;inset:0;z-index:49;padding:calc(var(--hdr) + 14px) var(--gut) calc(24px + env(safe-area-inset-bottom));background:var(--bg);display:flex;flex-direction:column;gap:6px;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility .25s}
 .sheet.open{opacity:1;visibility:visible}
 .sheet h4{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 4px 2px}
 .sheet .sg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.sheet .sg a{display:flex;align-items:center;gap:.6rem;padding:.7rem;border-radius:var(--r-md);background:var(--surface);font-size:15px;font-weight:600}
-.sheet .sg .icon-box{width:34px;height:34px;border-radius:10px}
+.sheet .sg a{display:flex;align-items:center;gap:.55rem;min-height:54px;padding:.55rem .6rem;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line);font-size:14px;font-weight:650;line-height:1.25;letter-spacing:-.015em}
+.sheet .sg a:active{transform:scale(.98)}
+.sheet .sg .icon-box{width:32px;height:32px;border-radius:10px;flex:none}
 .sheet .sg .icon-box svg{width:18px;height:18px}
-.sheet .sl a{display:flex;justify-content:space-between;align-items:center;padding:14px 4px;font-size:18px;font-weight:700;letter-spacing:-.02em;border-bottom:1px solid var(--line)}
+.sheet .sl a{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;font-size:20px;font-weight:700;letter-spacing:-.02em;border-bottom:1px solid var(--line)}
 .sheet .sl a svg{width:18px;height:18px;color:var(--muted)}
 .sheet .sb{display:grid;gap:8px;margin-top:auto;padding-top:16px}
 html.lock{overflow:hidden}
+html.lock .hdr > .wrap{background:var(--surface);box-shadow:0 10px 30px -18px rgba(12,20,36,.3)}
+html.lock .prog{opacity:0}
 @media (max-width:1180px){.nav,.hdr-cta .btn-ghost{display:none}.menu-btn{display:grid}.hdr-cta{margin-left:auto}}
 @media (max-width:560px){.hdr-cta .btn-primary,.hdr-cta .sep{display:none}.brand small{display:none}}
-@media (max-width:420px){.sheet .sg{grid-template-columns:1fr}}
+
 
 /* ---------- hero ---------- */
 .hero{padding:clamp(2rem,5vw,3.6rem) 0 clamp(1.5rem,3vw,2.2rem)}
@@ -799,11 +802,8 @@ form .pnote a{color:var(--accent-ink);text-decoration:underline;text-underline-o
   </div>
 </header>
 <div class="sheet" id="sheet" aria-label="Menu">
-  <h4>Product</h4>
-  <div class="sg"><a href="#clinic"><span class="icon-box"><svg><use href="#i-heart"/></svg></span>Treatments</a><a href="#clinic"><span class="icon-box"><svg><use href="#i-machine"/></svg></span>Machines</a><a href="#stock"><span class="icon-box"><svg><use href="#i-box"/></svg></span>Stock</a><a href="#billing"><span class="icon-box"><svg><use href="#i-bill"/></svg></span>Billing and PhilHealth</a><a href="#hr"><span class="icon-box"><svg><use href="#i-people"/></svg></span>HR and payroll</a><a href="#roles"><span class="icon-box"><svg><use href="#i-lock"/></svg></span>Roles and access</a><a href="#network"><span class="icon-box"><svg><use href="#i-chart"/></svg></span>Owner dashboard</a><a href="#security"><span class="icon-box"><svg><use href="#i-shield"/></svg></span>Security</a></div>
-  <h4>Company</h4>
-  <div class="sl"><a href="#how">How it works<svg><use href="#i-arr"/></svg></a><a href="#rollout">Rollout<svg><use href="#i-arr"/></svg></a><a href="#tour">Product tour<svg><use href="#i-arr"/></svg></a><a href="#faq">FAQ<svg><use href="#i-arr"/></svg></a><a href="docs.html">Documentation<svg><use href="#i-arr"/></svg></a></div>
-  <div class="sb"><a class="btn btn-primary btn-lg" href="#demo">Book a demo</a><a class="btn btn-secondary btn-lg" href="#tour">Watch the tour</a></div>
+  <div class="sl"><a href="#clinic">Product<svg><use href="#i-arr"/></svg></a><a href="#how">How it works<svg><use href="#i-arr"/></svg></a><a href="#network">Multi-branch<svg><use href="#i-arr"/></svg></a><a href="#security">Security<svg><use href="#i-arr"/></svg></a><a href="#faq">FAQ<svg><use href="#i-arr"/></svg></a><a href="docs.html">Docs<svg><use href="#i-arr"/></svg></a></div>
+  <div class="sb"><a class="btn btn-primary btn-lg" href="#demo">Book a demo</a></div>
 </div>
 <nav class="rail" id="rail" aria-label="Sections"></nav>
 

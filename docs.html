@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Documentation | Dialysis management system by Dream PC Build</title>
+<meta name="description" content="A short, plain-language look at what the dialysis management system does: treatments, machines, stock, billing, PhilHealth, HR, payroll and multi-branch reports.">
+<link rel="canonical" href="https://dialysis.dreampcbuild.com/docs">
+<meta name="theme-color" content="#F5F5F5">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<script>try{if(localStorage.getItem('dpc-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#0B0F17'}}catch(e){}</script>
+<style>
+:root{--bg:#F5F5F5;--surface:#fff;--surface-2:#F7F8FA;--ink:#0C1424;--ink-2:#2E3A50;--muted:#5B6578;--muted-2:#8E97A8;--line:rgba(12,20,36,.08);--line-2:rgba(12,20,36,.13);--accent:#2563EB;--accent-ink:#1D4ED8;--accent-soft:#EAF1FF;--ok:#15803D;--f:"Inter Variable",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ease:cubic-bezier(.16,1,.3,1);--gut:clamp(1rem,3vw,2.5rem)}
+:root[data-theme="dark"]{--bg:#0B0F17;--surface:#121722;--surface-2:#0F131C;--ink:#E4E7EE;--ink-2:#BCC3CF;--muted:#8C95A6;--muted-2:#646D7E;--line:rgba(255,255,255,.07);--line-2:rgba(255,255,255,.12);--accent:#5B8DEF;--accent-ink:#9DBBF6;--accent-soft:rgba(91,141,239,.13);--ok:#6FCF97}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scrollbar-width:none;color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+html::-webkit-scrollbar{display:none}
+body{font:500 15px/1.6 var(--f);letter-spacing:-.01em;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;min-height:100svh;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,var(--line-2) 1px,transparent 1.2px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 55%);mask-image:linear-gradient(180deg,#000,transparent 55%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a,button{touch-action:manipulation}
+svg{display:block}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 var(--gut)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.crumb{display:flex;align-items:center;gap:.7rem;font-weight:600;color:var(--muted)}
+.crumb img{width:32px;height:32px}
+.crumb .dm{display:none}
+:root[data-theme="dark"] .crumb .lm{display:none}
+:root[data-theme="dark"] .crumb .dm{display:block}
+.crumb b{color:var(--ink);font-weight:750}
+.crumb .sep{color:var(--muted-2)}
+.top-r{display:flex;align-items:center;gap:.5rem}
+.pill{display:inline-flex;align-items:center;gap:.45rem;min-height:40px;padding:0 1rem;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);font-weight:650;font-size:14px;color:var(--ink-2);transition:border-color .25s,color .25s}
+.pill svg{width:15px;height:15px}
+.pill.back svg{transform:rotate(180deg)}
+.ib{width:40px;padding:0;justify-content:center}
+.ib .sun{display:none}
+:root[data-theme="dark"] .ib .sun{display:block}
+:root[data-theme="dark"] .ib .moon{display:none}
+@media (hover:hover) and (pointer:fine){.pill:hover{border-color:var(--accent);color:var(--accent-ink)}}
+.intro{padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(2rem,4vw,3rem)}
+.eyebrow{display:inline-flex;font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-ink)}
+h1{margin-top:.9rem;font-weight:800;font-size:clamp(2.3rem,1.4rem + 3.4vw,4rem);line-height:1.03;letter-spacing:-.045em}
+h1 .dim{color:color-mix(in srgb,var(--ink) 52%,var(--bg))}
+.lead{margin-top:1.1rem;max-width:40rem;font-size:clamp(1rem,.95rem + .25vw,1.14rem);color:var(--muted);font-weight:500}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:1.6rem;font-weight:600;color:var(--muted)}
+.facts b{color:var(--ink);font-weight:800}
+.grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);padding-bottom:3rem;flex:1}
+.toc{position:sticky;top:1.5rem;align-self:start}
+.toc h3{font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-2);margin-bottom:.7rem}
+.toc nav{position:relative;display:flex;flex-direction:column;border-left:1px solid var(--line-2)}
+.toc a{position:relative;display:flex;align-items:center;gap:.75rem;padding:.55rem .9rem;font-weight:600;color:var(--muted);transition:color .25s}
+.toc a i{font-style:normal;font-size:12px;font-weight:700;color:var(--muted-2);font-variant-numeric:tabular-nums;transition:color .25s}
+.toc a[aria-current="true"]{color:var(--ink)}
+.toc a[aria-current="true"] i{color:var(--accent)}
+.toc .ind{position:absolute;left:-1px;top:0;width:2px;border-radius:2px;background:var(--accent);transition:transform .45s var(--ease),height .45s var(--ease)}
+@media (hover:hover) and (pointer:fine){.toc a:hover{color:var(--ink)}}
+.panes{min-width:0}
+.pane{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(1.3rem,3vw,2.2rem);box-shadow:0 1px 2px rgba(12,20,36,.04),0 18px 40px -28px rgba(12,20,36,.25)}
+:root[data-theme="dark"] .pane{box-shadow:0 18px 40px -28px rgba(0,0,0,.8)}
+.pane.in{animation:in .6s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.ph{display:flex;align-items:center;gap:.7rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line);margin-bottom:1.4rem}
+.ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--accent-soft);color:var(--accent);flex:none}
+.ic svg{width:20px;height:20px}
+.pt{font-weight:750}
+.pc{margin-left:auto;font-size:13px;font-weight:700;color:var(--muted-2);font-variant-numeric:tabular-nums}
+.pane h2{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.3rem);font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.pane > p{margin-top:.8rem;max-width:44rem;font-size:16px;line-height:1.7;color:var(--ink-2)}
+.pane ul{list-style:none;display:grid;gap:.6rem;margin-top:1.3rem}
+.pane li{display:flex;gap:.65rem;align-items:flex-start;font-weight:600;color:var(--ink-2)}
+.pane li svg{width:20px;height:20px;flex:none;margin-top:1px;padding:3px;border-radius:50%;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.shot{margin-top:1.6rem;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:var(--surface-2)}
+.shot .win{height:30px;display:flex;align-items:center;padding:0 12px;border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line-2)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.pn a{display:flex;flex-direction:column;gap:.1rem;padding:.8rem 1rem;border-radius:14px;border:1px solid var(--line-2);font-weight:700;transition:border-color .25s,background-color .25s}
+.pn small{font-size:12.5px;font-weight:600;color:var(--muted)}
+.pn .next{text-align:right;grid-column:2}
+@media (hover:hover) and (pointer:fine){.pn a:hover{border-color:var(--accent);background:var(--accent-soft)}}
+.foot{border-top:1px solid var(--line);padding:1.4rem 0 2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;color:var(--muted);font-weight:600;font-size:14px}
+.foot a{color:var(--accent-ink)}
+.foot .live{display:inline-flex;align-items:center;gap:.5rem}
+.foot .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+@media (max-width:900px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .toc{position:sticky;top:0;z-index:5;margin:0 calc(var(--gut) * -1);padding:.6rem var(--gut);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .toc h3{display:none}
+  .toc nav{flex-direction:row;overflow-x:auto;border:0;gap:.4rem;scrollbar-width:none}
+  .toc nav::-webkit-scrollbar{display:none}
+  .toc a{flex:none;padding:.45rem .85rem;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);font-size:14px}
+  .toc a[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+  .toc .ind{display:none}
+  .crumb .sep,.crumb .what{display:none}
+}
+@media (max-width:480px){.pill.back span{display:none}.pill.back{width:40px;padding:0;justify-content:center}.pn{grid-template-columns:1fr}.pn .next{grid-column:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/><path d="M12 10v4M10 12h4"/></g></symbol>
+  <symbol id="i-machine" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="15" rx="2"/><path d="M9 6.5h6M9 10h3"/><circle cx="14.5" cy="12.5" r="1.6"/><path d="M8 17.5v3M16 17.5v3M6 20.5h12"/></g></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></g></symbol>
+  <symbol id="i-bill" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h3"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/></g></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><rect x="5" y="11" width="3" height="7" rx="1"/><rect x="10.5" y="6" width="3" height="12" rx="1"/><rect x="16" y="13" width="3" height="5" rx="1"/></g></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><path d="M17.25 14v6.5M14 17.25h6.5"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></g></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2.5h7l5 5v14H7z"/><path d="M14 2.5v5h5M10 13h6M10 17h6"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></g></symbol>
+</svg>
+<div class="wrap">
+  <header class="top">
+    <a class="crumb" href="./" aria-label="Dream PC Build, back to the main site"><img class="lm" src="assets/brand/mark.png" alt="" width="32" height="32"><img class="dm" src="assets/brand/mark-white.png" alt="" width="32" height="32"><b>Dream PC Build</b><span class="sep">/</span><span class="what">Documentation</span></a>
+    <div class="top-r">
+      <button class="pill ib" type="button" id="theme" aria-label="Switch light or dark mode"><svg class="moon"><use href="#i-moon"/></svg><svg class="sun"><use href="#i-sun"/></svg></button>
+      <a class="pill back" href="./"><svg><use href="#i-arr"/></svg><span>Back to the site</span></a>
+    </div>
+  </header>
+  <section class="intro">
+    <span class="eyebrow">Documentation</span>
+    <h1>What the system does,<br><span class="dim">in plain words.</span></h1>
+    <p class="lead">Not a full manual. A short look at what each part of the dialysis management system does. The demo shows the rest.</p>
+    <div class="facts"><span><b>8</b> modules</span><span><b>Any number</b> of branches</span><span><b>Light and dark</b> mode</span></div>
+  </section>
+  <div class="grid">
+    <aside class="toc"><h3>Contents</h3><nav aria-label="Documentation sections"><span class="ind" aria-hidden="true"></span><a href="#overview" data-k="overview"><i>01</i><span>Overview</span></a><a href="#roles" data-k="roles"><i>02</i><span>Roles and access</span></a><a href="#treatments" data-k="treatments"><i>03</i><span>Treatments</span></a><a href="#machines" data-k="machines"><i>04</i><span>Machines</span></a><a href="#stock" data-k="stock"><i>05</i><span>Stock</span></a><a href="#billing" data-k="billing"><i>06</i><span>Billing and PhilHealth</span></a><a href="#hr" data-k="hr"><i>07</i><span>HR and payroll</span></a><a href="#branches" data-k="branches"><i>08</i><span>Multi-branch</span></a><a href="#security" data-k="security"><i>09</i><span>Security and privacy</span></a><a href="#start" data-k="start"><i>10</i><span>Getting started</span></a></nav></aside>
+    <div class="panes">
+      <section class="pane" id="overview" data-k="overview" aria-labelledby="h-overview">
+        <header class="ph"><span class="ic"><svg><use href="#i-grid"/></svg></span><span class="pt">Overview</span><span class="pc">01 / 10</span></header>
+        <h2 id="h-overview">What the system is</h2>
+        <p>One system for every dialysis branch in your network. Treatments, machines, stock, billing, PhilHealth, HR and payroll share one secure record, so the work a nurse records once is used everywhere else.</p>
+        <ul><li><svg><use href="#i-ck"/></svg>Runs in the browser on any computer or tablet</li><li><svg><use href="#i-ck"/></svg>Each branch works on its own, the owner sees all of them</li><li><svg><use href="#i-ck"/></svg>Every change is saved with who did it and when</li></ul>
+        <figure class="shot"><div class="win"><span class="dots"><i></i><i></i><i></i></span></div><img src="assets/screens/dashboard-960.webp" alt="Owner dashboard with patients, sessions and revenue for all branches, sample data" width="960" height="540" loading="lazy" decoding="async"></figure>
+        <div class="pn"><span></span><a class="next" href="#roles" data-go="roles"><small>Next</small>Roles and access</a></div>
+      </section>
+<section class="pane" id="roles" data-k="roles" aria-labelledby="h-roles" hidden>
+        <header class="ph"><span class="ic"><svg><use href="#i-lock"/></svg></span><span class="pt">Roles and access</span><span class="pc">02 / 10</span></header>
+        <h2 id="h-roles">Who sees what</h2>
+        <p>Each person signs in to the work they own, for their own branches. Owners, branch managers, head nurses, billing, HR and stock keepers each get the screens their role needs, and nothing more.</p>
+        <ul><li><svg><use href="#i-ck"/></svg>Access is set per role and per branch</li><li><svg><use href="#i-ck"/></svg>Sensitive changes wait for the right approver</li><li><svg><use href="#i-ck"/></svg>No one approves their own request</li></ul>
+        <figure class="shot"><div class="win"><span class="dots"><i></i><i></i><i></i></span></div><img src="assets/screens/login-1200.webp" alt="Sign-in page for authorized staff" width="960" height="540" loading="lazy" decoding="async"></figure>
+        <div class="pn"><a class="prev" href="#overview" data-go="overview"><small>Previous</small>Overview</a><a class="next" href="#treatments" data-go="treatments"><small>Next</small>Treatments</a></div>
+      </section>
+<section class="pane" id="treatments" data-k="treatments" aria-labelledby="h-treatments" hidden>
+        <header class="ph"><span class="ic"><svg><use href="#i-heart"/></svg></span><span class="pt">Treatments</span><span class="pc">03 / 10</span></header>
+        <h2 id="h-treatments">The treatment floor</h2>
+        <p>The head nurse sees the whole floor on one board: who is expected, who is checked in, who is in session and which station they are on. Vitals and sign-off are recorded from the station card.</p>
+        <ul><li><svg><use href="#i-ck"/></svg>Expected, checked in, treated and no-shows for the day</li><li><svg><use href="#i-ck"/></svg>Each station with its patient and start time</li><li><svg><use href="#i-ck"/></svg>Vitals and sign-off in one tap</li></ul>
+        <figure class="shot"><div class="win"><span class="dots"><i></i><i></i><i></i></span></div><img src="assets/screens/today-960.webp" alt="Treatment floor board for one branch, sample data" width="960" height="540" loading="lazy" decoding="async"></figure>
+        <div class="pn"><a class="prev" href="#roles" data-go="roles"><small>Previous</small>Roles and access</a><a class="next" href="#machines" data-go="machines"><small>Next</small>Machines</a></div>
+      </section>
+<section class="pane" id="machines" data-k="machines" aria-labelledby="h-machines" hidden>
+        <header class="ph"><span class="ic"><svg><use href="#i-machine"/></svg></span><span class="pt">Machines</span><span class="pc">04 / 10</span></header>
+        <h2 id="h-machines">Machines that tell you when</h2>
+        <p>Every hemodialysis machine and water system has its own record. The system shows when each one needs disinfection or maintenance, so nothing is missed.</p>
+        <ul><li><svg><use href="#i-ck"/></svg>Status per machine: in session, free or in maintenance</li><li><svg><use href="#i-ck"/></svg>Disinfection and maintenance reminders</li><li><svg><use href="#i-ck"/></svg>Water system checks in the same place</li></ul>
+        
+        <div class="pn"><a class="prev" href="#treatments" data-go="treatments"><small>Previous</small>Treatments</a><a class="next" href="#stock" data-go="stock"><small>Next</small>Stock</a></div>
+      </section>
+<section class="pane" id="stock" data-k="stock" aria-labelledby="h-stock" hidden>
+        <header class="ph"><span class="ic"><svg><use href="#i-box"/></svg></span><span class="pt">Stock</span><span class="pc">05 / 10</span></header>
+        <h2 id="h-stock">Supplies that count themselves</h2>
+        <p>Stock only changes through recorded movements: received, used, or moved between branches. Every count can be traced back to who moved it and why.</p>
+        <ul><li><svg><use href="#i-ck"/></svg>Supplies used in a session are taken out on their own</li><li><svg><use href="#i-ck"/></svg>Transfers between branches are recorded on both sides</li><li><svg><use href="#i-ck"/></svg>Low stock is flagged before it runs out</li></ul>
+        <figure class="shot"><div class="win"><span class="dots"><i></i><i></i><i></i></span></div><img src="assets/screens/stockroom-960.webp" alt="Stockroom with items on hand per branch, sample data" width="960" height="540" loading="lazy" decoding="async"></figure>
+        <div class="pn"><a class="prev" href="#machines" data-go="machines"><small>Previous</small>Machines</a><a class="next" href="#billing" data-go="billing"><small>Next</small>Billing and PhilHealth</a></div>
+      </section>
+<section class="pane" id="billing" data-k="billing" aria-labelledby="h-billing" hidden>
+        <header class="ph"><span class="ic"><svg><use href="#i-bill"/></svg></span><span class="pt">Billing and PhilHealth</span><span class="pc">06 / 10</span></header>
+        <h2 id="h-billing">Every peso, split and tracked</h2>
+        <p>Invoices come from the signed session. The PhilHealth share and the patient share are split on their own, and every claim is followed from filing until it is paid.</p>
+        <ul><li><svg><use href="#i-ck"/></svg>Invoice made from the treatment record</li><li><svg><use href="#i-ck"/></svg>PhilHealth and patient shares split per invoice</li><li><svg><use href="#i-ck"/></svg>Returned claims keep the reason, to fix and refile</li></ul>
+        <figure class="shot"><div class="win"><span class="dots"><i></i><i></i><i></i></span></div><img src="assets/screens/invoices-960.webp" alt="Invoices list with PhilHealth and patient shares, sample data" width="960" height="540" loading="lazy" decoding="async"></figure>
+        <div class="pn"><a class="prev" href="#stock" data-go="stock"><small>Previous</small>Stock</a><a class="next" href="#hr" data-go="hr"><small>Next</small>HR and payroll</a></div>
+      </section>
+<section class="pane" id="hr" data-k="hr" aria-labelledby="h-hr" hidden>
+        <header class="ph"><span class="ic"><svg><use href="#i-people"/></svg></span><span class="pt">HR and payroll</span><span class="pc">07 / 10</span></header>
+        <h2 id="h-hr">Staff time in, payroll follows</h2>
+        <p>Staff clock in at their branch from their own phone, with a photo and their location. Attendance, leave, licenses and payroll stay together for every nurse and staff member.</p>
+        <ul><li><svg><use href="#i-ck"/></svg>Time in and time out from the phone</li><li><svg><use href="#i-ck"/></svg>PRC licenses and trainings flagged before they lapse</li><li><svg><use href="#i-ck"/></svg>Hours and leave flow into each cut-off</li></ul>
+        <figure class="shot"><div class="win"><span class="dots"><i></i><i></i><i></i></span></div><img src="assets/screens/hrpayroll-960.webp" alt="HR and payroll overview, sample data" width="960" height="540" loading="lazy" decoding="async"></figure>
+        <div class="pn"><a class="prev" href="#billing" data-go="billing"><small>Previous</small>Billing and PhilHealth</a><a class="next" href="#branches" data-go="branches"><small>Next</small>Multi-branch</a></div>
+      </section>
+<section class="pane" id="branches" data-k="branches" aria-labelledby="h-branches" hidden>
+        <header class="ph"><span class="ic"><svg><use href="#i-chart"/></svg></span><span class="pt">Multi-branch</span><span class="pc">08 / 10</span></header>
+        <h2 id="h-branches">Every branch on one screen</h2>
+        <p>The owner sees patients, sessions, stations and revenue for each branch side by side, or for the whole network at once. New branches are added from settings and appear in every report.</p>
+        <ul><li><svg><use href="#i-ck"/></svg>All branches or one branch, one click apart</li><li><svg><use href="#i-ck"/></svg>Regions and branches added from settings</li><li><svg><use href="#i-ck"/></svg>The same numbers in every report</li></ul>
+        <figure class="shot"><div class="win"><span class="dots"><i></i><i></i><i></i></span></div><img src="assets/screens/dashceb-960.webp" alt="Dashboard filtered to one branch, sample data" width="960" height="540" loading="lazy" decoding="async"></figure>
+        <div class="pn"><a class="prev" href="#hr" data-go="hr"><small>Previous</small>HR and payroll</a><a class="next" href="#security" data-go="security"><small>Next</small>Security and privacy</a></div>
+      </section>
+<section class="pane" id="security" data-k="security" aria-labelledby="h-security" hidden>
+        <header class="ph"><span class="ic"><svg><use href="#i-shield"/></svg></span><span class="pt">Security and privacy</span><span class="pc">09 / 10</span></header>
+        <h2 id="h-security">Patient data, kept safe</h2>
+        <p>Patient records are clinical and personal data. The system limits who sees them, records every change, and keeps a copy you can restore. It is built around the Data Privacy Act of 2012.</p>
+        <ul><li><svg><use href="#i-ck"/></svg>Read-only audit trail for every record</li><li><svg><use href="#i-ck"/></svg>PhilHealth PINs masked, each reveal logged</li><li><svg><use href="#i-ck"/></svg>Backups you can restore, and paper forms for downtime</li></ul>
+        <figure class="shot"><div class="win"><span class="dots"><i></i><i></i><i></i></span></div><img src="assets/screens/audit-960.webp" alt="Audit log showing who changed what and when, sample data" width="960" height="540" loading="lazy" decoding="async"></figure>
+        <div class="pn"><a class="prev" href="#branches" data-go="branches"><small>Previous</small>Multi-branch</a><a class="next" href="#start" data-go="start"><small>Next</small>Getting started</a></div>
+      </section>
+<section class="pane" id="start" data-k="start" aria-labelledby="h-start" hidden>
+        <header class="ph"><span class="ic"><svg><use href="#i-home"/></svg></span><span class="pt">Getting started</span><span class="pc">10 / 10</span></header>
+        <h2 id="h-start">How a branch goes live</h2>
+        <p>Each branch goes live on its own schedule, with our team beside yours, so treatments never stop.</p>
+        <ul><li><svg><use href="#i-ck"/></svg>Set up regions, branches, stations and machines</li><li><svg><use href="#i-ck"/></svg>Train each team on their own work</li><li><svg><use href="#i-ck"/></svg>Start with one clinic, then add the rest</li></ul>
+        
+        <div class="pn"><a class="prev" href="#security" data-go="security"><small>Previous</small>Security and privacy</a><a class="next" href="./#demo"><small>Ready to see it?</small>Book a demo</a></div>
+      </section>
+
+    </div>
+  </div>
+  <footer class="foot"><span class="live">Dream PC Build and IT Solutions Inc. · Documentation · © 2026</span><span><a href="./#demo">Book a demo</a> · <a href="privacy.html">Privacy notice</a></span></footer>
+</div>
+<script>
+(() => {
+  const $ = (q, c = document) => c.querySelector(q), $$ = (q, c = document) => [...c.querySelectorAll(q)];
+  const panes = $$('.pane'), links = $$('.toc a'), ind = $('.toc .ind'), keys = panes.map((p) => p.dataset.k);
+  const show = (k, push, focus) => {
+    if (!keys.includes(k)) k = keys[0];
+    panes.forEach((p) => { const on = p.dataset.k === k; p.hidden = !on; p.classList.toggle('in', on); });
+    links.forEach((a) => a.setAttribute('aria-current', a.dataset.k === k ? 'true' : 'false'));
+    const a = links.find((l) => l.dataset.k === k);
+    if (ind && a) { ind.style.height = a.offsetHeight + 'px'; ind.style.transform = `translateY(${a.offsetTop}px)`; }
+    if (a && a.parentElement.scrollWidth > a.parentElement.clientWidth) a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    if (push) history.replaceState(null, '', '#' + k);
+    if (focus) { const h = $('#h-' + k); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); const g = $('.grid'); if (g.getBoundingClientRect().top < 0) scrollTo({ top: g.getBoundingClientRect().top + scrollY - 10, behavior: 'smooth' }); }
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('.toc a, .pn a[data-go]'); if (!a) return;
+    e.preventDefault(); show(a.dataset.k || a.dataset.go, true, !!a.dataset.go);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+    const i = keys.indexOf(location.hash.slice(1) || keys[0]);
+    if (e.key === 'ArrowRight' && i < keys.length - 1) show(keys[i + 1], true);
+    if (e.key === 'ArrowLeft' && i > 0) show(keys[i - 1], true);
+  });
+  addEventListener('hashchange', () => show(location.hash.slice(1)));
+  addEventListener('resize', () => show(location.hash.slice(1) || keys[0]));
+  show(location.hash.slice(1) || keys[0]);
+  $('#theme').addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme !== 'dark';
+    if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
+    $('meta[name=theme-color]').content = dark ? '#0B0F17' : '#F5F5F5';
+    try { localStorage.setItem('dpc-theme', dark ? 'dark' : 'light'); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

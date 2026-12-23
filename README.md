@@ -9,41 +9,50 @@
   One secure record for treatments, machines, stock, billing, PhilHealth, HR and payroll across every branch.
 </p>
 
+<p align="center"><a href="https://dialysis.dreampcbuild.com/">dialysis.dreampcbuild.com</a></p>
+
 ---
 
 ## Overview
 
-This repository holds a single, self-contained static website. The page follows one day across a dialysis clinic network, from staff time in at 05:52 to the audit log at 23:59. Along the way it presents the product modules, the 5-minute product tour video and a demo request form.
-
-The site has no build step, no server-side code and no third-party services. All libraries, fonts, images and the video are stored in `assets/`, so it runs on any static host.
+This repository holds a static website with three pages: the landing page, a short documentation page and a privacy notice. It has no build step, no server-side code and no third-party services. All libraries, fonts, images and the video are stored in `assets/`, so it runs on any static host.
 
 ## Highlights
 
-- **Light and dark themes.** Light is the default. The header toggle switches to a dark theme that matches the product tour video, and the site remembers each visitor's choice.
-- **Device mockups.** Product screens appear in MacBook and iPhone frames built in CSS. The hero shows the system's sign-in page.
-- **Interactive Philippines map.** An inline SVG map with Dream PC Build branch pins and animated network lines. It zooms into a branch and opens that branch's report.
-- **Live sample data.** The branch status bar, treatment floor, stock list and billing split update on their own to show how the system behaves.
-- **One section per screen.** On desktop, scrolling settles on the nearest full section. Page Up, Page Down, the arrow keys and Space move from section to section.
-- **Demo request form.** Each field is checked as it is filled in. The form explains how the details are used and confirms when the request has been sent.
-- **Accessibility.** The page uses semantic HTML, labelled controls and a visible keyboard focus, and it honors the device's reduced-motion setting.
+- **Light and dark themes.** Light is the default. The header toggle switches to a calm dark theme, and the site remembers each visitor's choice on every page.
+- **Device mockups.** The hero shows the owner dashboard on a MacBook Pro and staff time in on an iPhone, both built in CSS.
+- **Live branch dashboard.** The multi-branch section moves from branch to branch on a Philippines map and updates patients, stations, revenue and the week's sessions for each one.
+- **One section per screen.** On desktop, each section fills the screen. A section rail and a progress bar show where the visitor is on the page.
+- **Navigation.** A floating header with a product menu, a full-screen menu on mobile, and keyboard support throughout.
+- **Documentation page.** A plain-language look at what each part of the system does, one topic at a time.
+- **Demo request form.** Each field is checked as it is filled in, and the form explains how the details are used.
+- **Accessibility.** Semantic HTML, labelled controls, a visible keyboard focus, and support for the device's reduced-motion setting.
 
-## Page sections
+## Pages
+
+| Page | Content |
+| --- | --- |
+| `index.html` | Landing page |
+| `docs.html` | Documentation: overview, roles, treatments, machines, stock, billing and PhilHealth, HR and payroll, multi-branch, security, getting started |
+| `privacy.html` | Privacy notice for the website |
+| `404.html` | Page not found |
+
+## Landing page sections
 
 | Section | Content |
 | --- | --- |
-| Hero | Value statement, the sign-in page on a MacBook, live status of five sample branches |
-| HR and payroll | Time in from the phone, attendance, licenses, leave, duty roster and payroll |
-| Equipment | Hemodialysis machines and water treatment, with status and upcoming maintenance |
+| Hero | Value statement, the modules it covers, the owner dashboard on a MacBook and an iPhone |
+| How it works | One treatment followed from check-in to the owner's report |
+| Roles | What each role works on and what is blocked for it |
+| Treatment floor | Stations, machines and their maintenance |
 | Stock | Supplies that change only through recorded movements |
-| Paper to system | Flow sheets and notebooks replaced by one treatment record |
-| Platform | All modules on one record, including a live treatment floor |
 | Billing and PhilHealth | Invoices split by payer, with claims tracked from filing to payment |
-| Owner overview | Network-wide dashboard on desktop and mobile |
-| Multi-branch | Interactive map of the Philippines with branch reports |
-| Security | Access by role and by branch, approvals and the audit log |
-| Product tour | The 5-minute video with chapter shortcuts |
+| HR and payroll | Time in from the phone, licenses, leave and payroll |
+| Multi-branch | Live dashboard per branch on a map of the Philippines |
+| Security | Access by role and by branch, approvals, the audit log and backups |
 | Rollout | Going live one branch at a time |
-| FAQ | Common questions from owners, head nurses and finance teams |
+| Product tour | The 5-minute video with chapter shortcuts |
+| FAQ | Common questions from clinics |
 | Request a demo | Contact form |
 
 ## Tech stack
@@ -52,22 +61,28 @@ The site has no build step, no server-side code and no third-party services. All
 | --- | --- |
 | Markup and styling | HTML and CSS, with theme colors as CSS custom properties |
 | Animation | [GSAP](https://gsap.com) with ScrollTrigger, and [Motion](https://motion.dev) |
-| Smooth scrolling | [Lenis](https://lenis.darkroom.engineering) |
-| Typography | [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) for headings, [Geist](https://vercel.com/font) for body text |
-| Map data | [Natural Earth](https://www.naturalearthdata.com), via [world-atlas](https://github.com/topojson/world-atlas) |
+| Hero background | [Three.js](https://threejs.org) |
+| Typography | [Inter](https://rsms.me/inter/), self-hosted |
 
 ## Project structure
 
 ```
 .
-├── index.html          The full page: markup, styles and scripts
+├── index.html          Landing page: markup, styles and scripts
+├── docs.html           Documentation page
+├── privacy.html        Privacy notice
+├── 404.html            Page not found
+├── vercel.json         Security headers, caching and clean URLs for Vercel
+├── robots.txt
+├── sitemap.xml
+├── site.webmanifest
 ├── favicon.ico
 └── assets/
-    ├── brand/          Logo, favicons and app icon
-    ├── fonts/          Self-hosted variable fonts and their @font-face rules
-    ├── product/        Product photos with transparent backgrounds
-    ├── screens/        System screenshots used in the device mockups
-    ├── vendor/         GSAP, ScrollTrigger, Motion and Lenis
+    ├── brand/          Logo, favicons, app icon and share image
+    ├── fonts/          Self-hosted Inter and its @font-face rules
+    ├── product/        Product photos
+    ├── screens/        System screenshots used in the mockups (sample data)
+    ├── vendor/         GSAP, ScrollTrigger, Motion and Three.js
     └── video/          Product tour video and its poster image
 ```
 
@@ -76,43 +91,35 @@ The site has no build step, no server-side code and no third-party services. All
 Serve the folder with any static file server:
 
 ```bash
-# Python 3
 python3 -m http.server 8080
-
-# or Node.js
-npx serve .
 ```
 
 Then open http://localhost:8080 in a browser.
 
 ## Deployment
 
-Upload the repository contents as they are to any static host, such as GitHub Pages, Netlify, Vercel, Cloudflare Pages, Amazon S3 or an existing web server. There is nothing to build or install.
+The site is deployed on Vercel. `vercel.json` sets the security headers (including the Content Security Policy), the cache rules and clean URLs, so `/docs` and `/privacy` work without `.html`.
 
-The tour video is about 50 MB. For faster loading on mobile networks, serve it from a CDN or replace it with a compressed copy before launch.
+It also runs on any other static host as it is. On another host, copy the headers from `vercel.json` into that host's configuration.
 
 ## Configuration
 
-All settings are in `index.html`.
-
 | Setting | Location | Purpose |
 | --- | --- | --- |
-| `DEMO_EMAIL` | Form script | Address that receives demo requests. Until it is set, the form only shows a confirmation on screen. |
-| Theme colors | `:root` and `:root[data-theme="dark"]` blocks | Brand colors for the light and dark themes |
-| Branch sample data | `BR` list in the hero script | Branch names, patient counts and station use in the status bar |
-| Share preview | `og:` meta tags in `<head>` | Title, description and image shown when the link is shared |
+| `DEMO_EMAIL` | Form script in `index.html` | Address that receives demo requests. Until it is set, the form only shows a confirmation on screen. |
+| `__DPO_EMAIL__` | `privacy.html` | Contact address for privacy concerns |
+| Theme colors | `:root` and `:root[data-theme="dark"]` blocks | Colors for the light and dark themes |
 
 ## Launch checklist
 
 - [ ] Set `DEMO_EMAIL`, or connect the form to the company's form service or API.
-- [ ] Add a privacy notice to the demo form, in line with the Data Privacy Act of 2012.
-- [ ] Compress the tour video or host it on a CDN.
-- [ ] Change `og:image` to a full URL on the final domain.
+- [ ] Replace `__DPO_EMAIL__` in `privacy.html` with the privacy contact address.
+- [ ] Compress the tour video (about 50 MB) or serve it from a CDN.
 - [ ] Test on real iOS and Android devices.
 
 ## Data and privacy
 
-Every branch name, patient count, staff name, revenue figure and invoice on this page is **sample data** for demonstration. The site contains no real patient information and collects no data until a visitor submits the demo form.
+Every branch name, patient count, staff name, revenue figure and invoice on this site is **sample data** for demonstration. The site contains no real patient information and collects no data until a visitor submits the demo form.
 
 ## Third-party licenses
 
@@ -120,9 +127,8 @@ Every branch name, patient count, staff name, revenue figure and invoice on this
 | --- | --- |
 | GSAP and ScrollTrigger | GreenSock Standard License |
 | Motion | MIT License |
-| Lenis | MIT License |
-| Plus Jakarta Sans, Geist | SIL Open Font License 1.1 |
-| Natural Earth map data | Public domain |
+| Three.js | MIT License |
+| Inter | SIL Open Font License 1.1 |
 
 ## Copyright
 
